@@ -1,0 +1,27 @@
+r1-1-pool0.log idle CPU % 0.246 resident MiB 37.72
+r1-2-pool1.log idle CPU % 0.216 resident MiB 37.7
+r1-3-pool1.log idle CPU % 0.139 resident MiB 34.5
+r1-4-pool0.log idle CPU % 0.2 resident MiB 34.25
+r2-1-pool0.log idle CPU % 0.215 resident MiB 37.16
+r2-2-pool1.log idle CPU % 0.249 resident MiB 37.66
+r2-3-pool1.log idle CPU % 0.204 resident MiB 37.69
+r2-4-pool0.log idle CPU % 0.145 resident MiB 37.77
+r3-1-pool0.log idle CPU % 0.108 resident MiB 37.2
+r3-2-pool1.log idle CPU % 0.183 resident MiB 37.64
+r3-3-pool1.log idle CPU % 0.177 resident MiB 37.03
+r3-4-pool0.log idle CPU % 0.182 resident MiB 37.77
+0 first in process startMs n 6 median/min/max 616.348 535.768 633.668
+0 first in process firstFrameMs n 6 median/min/max 723.548 641.935 740.576
+0 first in process stopMs n 6 median/min/max 21.502 13.48 23.907
+0 warm startMs n 48 median/min/max 174.128 150.576 229.778
+0 warm firstFrameMs n 48 median/min/max 281.261 257.185 336.783
+0 warm stopMs n 48 median/min/max 19.678 12.494 31.964
+0 max process RSS MiB 40.12
+1 first in process startMs n 6 median/min/max 612.228 533.477 683.298
+1 first in process firstFrameMs n 6 median/min/max 719.125 639.562 790.147
+1 first in process stopMs n 6 median/min/max 9.911 2.401 10.917
+1 warm startMs n 48 median/min/max 127.596 100.882 135.215
+1 warm firstFrameMs n 48 median/min/max 233.884 207.148 241.79
+1 warm stopMs n 48 median/min/max 6.962 2.343 15.555
+1 max process RSS MiB 40.03
+Warm first frame savings ms/% 47.376999998959946 16.844476785255303

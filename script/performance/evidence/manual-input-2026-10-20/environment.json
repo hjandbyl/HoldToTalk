@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-20",
+  "hardware": "Apple M2 Pro",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0.1\nBuildVersion:\t\t26A434",
+  "xcode": "Xcode 27.1\nBuild version 27A9275",
+  "swift": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24707171)\t85%; AC attached; not charging present: true",
+  "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+  "input": "Wireless Mic Rx explicitly selected, HAL AudioUnit, 48000 Hz / 2 channels",
+  "build": "Same optimized SwiftPM Release binary; no profiler during formal ABBA; pool injection only variable",
+  "sessions": "3 ABBA blocks; 9 captures/process; 6 process-first and 48 warm captures per variant",
+  "hold": "500 ms after first PCM; no coordinator tail padding in direct capture benchmark",
+  "rawEvidenceRoot": "/Users/hanjian/Desktop/HoldToTalk/.build/performance/manual-2026-10-20"
+}

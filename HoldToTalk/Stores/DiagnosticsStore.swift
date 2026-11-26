@@ -4,10 +4,10 @@ import OSLog
 struct SessionMetrics: Sendable {
     let id: UUID
     let engine: RecognitionEngine
-    let firstFrameMilliseconds: Double?
-    let resultMilliseconds: Double?
-    let insertionMilliseconds: Double?
-    let bufferedBytes: Int
+    let firstFrameMilliseconds: Double? // Coordinator press -> first captured frame callback.
+    let resultMilliseconds: Double? // Coordinator release -> observed result, including intentional tail.
+    let insertionMilliseconds: Double? // Result -> insert() return, including ordered queue wait.
+    let bufferedBytes: Int // Cloud PCM queue high-water mark, including the in-flight send; not process memory.
     let outcome: String
     let reason: String
     let remainingSessions: Int
@@ -48,6 +48,6 @@ final class DiagnosticsStore: ObservableObject {
     func record(_ metric: SessionMetrics) {
         metrics.append(metric)
         if metrics.count > 100 { metrics.removeFirst(metrics.count - 100) }
-        logger.info("session=\(metric.id.uuidString, privacy: .public) engine=\(metric.engine.rawValue, privacy: .public) outcome=\(metric.outcome, privacy: .public) firstFrameMs=\(metric.firstFrameMilliseconds ?? -1) resultMs=\(metric.resultMilliseconds ?? -1) insertionMs=\(metric.insertionMilliseconds ?? -1) peakBytes=\(metric.bufferedBytes) reason=\(metric.reason, privacy: .public) remaining=\(metric.remainingSessions)")
+        logger.info("session=\(metric.id.uuidString, privacy: .public) engine=\(metric.engine.rawValue, privacy: .public) outcome=\(metric.outcome, privacy: .public) firstFrameMs=\(metric.firstFrameMilliseconds ?? -1) resultMs=\(metric.resultMilliseconds ?? -1) insertionMs=\(metric.insertionMilliseconds ?? -1) cloudQueuePeakBytes=\(metric.bufferedBytes) reason=\(metric.reason, privacy: .public) remaining=\(metric.remainingSessions)")
     }
 }

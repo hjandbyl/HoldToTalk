@@ -6,6 +6,26 @@ The format is based on Keep a Changelog, and this project uses semantic versioni
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-10-20
+
+### Changed
+
+- Also reuse one stopped, device-bound HAL AudioUnit when a microphone is selected
+  manually. Validate its device and format before reuse, drain callbacks before
+  rebinding sessions, and invalidate the cache on device/permission changes,
+  pause and shutdown. Recording stays stopped between sessions.
+  On the measured Wireless Mic Rx, warm first-frame medians fell by 33–41 ms
+  (31–34%) in separate streaming/file capture comparisons. First-use improvement
+  is unconfirmed; validation limits are in `script/performance/MANUAL_INPUT_REPORT.md`.
+- Reuse one stopped default-input audio engine between dictation sessions to avoid
+  rebuilding the Core Audio input graph. Invalidate it on configuration/permission
+  changes, pause and shutdown; keep recording buffers and callbacks per session.
+  On the measured Wireless Mic Rx setup, warm first-frame latency fell by 47 ms
+  (17%); first-use latency remains unchanged. See `script/performance/REPORT.md`.
+- Add low-volume performance signposts and opt-in Release replay/profile scripts.
+  Clarify telemetry boundaries and rename the cloud buffer log field to
+  `cloudQueuePeakBytes` so it cannot be mistaken for process memory.
+
 ## [0.2.4] - 2026-10-18
 
 ### Added

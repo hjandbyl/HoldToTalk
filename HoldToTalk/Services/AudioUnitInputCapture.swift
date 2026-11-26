@@ -25,9 +25,14 @@ final class AudioUnitInputCapture: @unchecked Sendable {
 
     private let audioUnit: AudioUnit
     private let buffer: AVAudioPCMBuffer
-    private let bufferHandler: BufferHandler
+    private var bufferHandler: BufferHandler?
+    private let callbackGate = AudioCallbackGate()
+    private var running = false
+    private(set) var isReusable = false
 
     init(deviceID: AudioDeviceID, bufferHandler: @escaping BufferHandler) throws {
+        let configuring = PerformanceTrace.signposter.beginInterval("HALConfigure", id: PerformanceTrace.signposter.makeSignpostID())
+        defer { PerformanceTrace.signposter.endInterval("HALConfigure", configuring) }
         var componentDescription = AudioComponentDescription(
             componentType: kAudioUnitType_Output,
             componentSubType: kAudioUnitSubType_HALOutput,
@@ -169,29 +174,51 @@ final class AudioUnitInputCapture: @unchecked Sendable {
             throw AudioRecorderError.couldNotConfigureInputAudioUnit(status)
         }
 
+        let initializing = PerformanceTrace.signposter.beginInterval("HALInitialize", id: PerformanceTrace.signposter.makeSignpostID())
         status = AudioUnitInitialize(audioUnit)
+        PerformanceTrace.signposter.endInterval("HALInitialize", initializing)
         guard status == noErr else {
             throw AudioRecorderError.couldNotConfigureInputAudioUnit(status)
         }
     }
 
     deinit {
+        let disposing = PerformanceTrace.signposter.beginInterval("HALDispose", id: PerformanceTrace.signposter.makeSignpostID())
+        defer { PerformanceTrace.signposter.endInterval("HALDispose", disposing) }
         AudioOutputUnitStop(audioUnit)
+        callbackGate.closeAndWait()
         AudioUnitUninitialize(audioUnit)
         AudioComponentInstanceDispose(audioUnit)
     }
 
     var format: AVAudioFormat { buffer.format }
 
+    func bind(_ handler: @escaping BufferHandler) {
+        precondition(!running)
+        bufferHandler = handler
+    }
+
     func start() throws {
+        precondition(!running)
+        isReusable = false
+        callbackGate.open()
         let status = AudioOutputUnitStart(audioUnit)
         guard status == noErr else {
+            AudioOutputUnitStop(audioUnit)
+            callbackGate.closeAndWait()
             throw AudioRecorderError.couldNotStartInputAudioUnit(status)
         }
+        running = true
     }
 
     func stop() {
-        AudioOutputUnitStop(audioUnit)
+        // Stop the producer before closing the gate, so an in-flight final frame
+        // still reaches its session's ring. Then retire that session's callback.
+        let status = AudioOutputUnitStop(audioUnit)
+        callbackGate.closeAndWait()
+        bufferHandler = nil
+        isReusable = running && status == noErr && !callbackGate.failed
+        running = false
     }
 
     fileprivate func render(
@@ -199,7 +226,10 @@ final class AudioUnitInputCapture: @unchecked Sendable {
         timestamp: UnsafePointer<AudioTimeStamp>,
         frameCount: UInt32
     ) -> OSStatus {
+        guard callbackGate.enter() else { return noErr }
+        defer { callbackGate.leave() }
         guard frameCount <= buffer.frameCapacity else {
+            callbackGate.markFailed()
             return kAudio_ParamError
         }
 
@@ -212,9 +242,9 @@ final class AudioUnitInputCapture: @unchecked Sendable {
             frameCount,
             buffer.mutableAudioBufferList
         )
-        guard status == noErr else { return status }
+        guard status == noErr else { callbackGate.markFailed(); return status }
 
-        bufferHandler(buffer)
+        bufferHandler?(buffer)
         return noErr
     }
 }

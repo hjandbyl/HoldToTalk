@@ -1,0 +1,2 @@
+CaptureConfigure n/median/min/max 25 2.285 1.409 3.244
+CaptureHardwareStart n/median/min/max 25 69.928 61.031 74.865

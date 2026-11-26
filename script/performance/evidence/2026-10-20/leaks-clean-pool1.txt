@@ -1,0 +1,34 @@
+Process:         xctest [16442]
+Path:            /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Xcode/Agents/xctest
+Load Address:    0x104df0000
+Identifier:      xctest
+Version:         16.0 (25229)
+Build Info:      IDEApplication-25183120005000000~2 (27A9275)
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  Python [16389]
+Target Type:     live task (Roots Present)
+
+Date/Time:       2026-10-20 17:13:08.720 +0800
+Launch Time:     2026-10-20 17:12:44.822 +0800
+OS Version:      macOS 27.0.1 (26A434)
+Report Version:  7
+Analysis Tool:   /usr/bin/leaks
+
+Physical footprint:         10.3M
+Physical footprint (peak):  13.3M
+Idle exit:                  untracked
+----
+
+leaks Report Version: 4.0
+Process 16442: 12596 nodes malloced for 1594 KB
+Process 16442: 4 leaks for 592 total leaked bytes.
+
+    4 (592 bytes) << TOTAL >>
+
+      3 (512 bytes) ROOT LEAK: <Swift._DictionaryStorage<Swift.String, Swift.String> 0x75ad444900> [384]
+         1 (64 bytes) <Swift.StringStorage 0x75ac870300> [64]
+         1 (64 bytes) <Swift.StringStorage 0x75ac870480> [64]
+
+      1 (80 bytes) ROOT LEAK: <CFString 0x75ac869810> [80]
+

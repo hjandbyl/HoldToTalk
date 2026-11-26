@@ -1,0 +1,1 @@
+7ef4283f50ac8b4d252b9d77875c2dc522cad7efe1c93d83a02efd487396f63e  dist-adhoc/HoldToTalk-0.2.5-adhoc.zip

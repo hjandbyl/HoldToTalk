@@ -76,30 +76,33 @@ final class GlobalFnKeyMonitor {
     }
 
     private func handle(_ event: NSEvent) {
+        // NSEvent.timestamp is the OS event time, whereas this signpost is monitor delivery.
+        // Only matching state transitions are logged, not general typing.
         switch event.type {
         case .flagsChanged:
             if shortcut.keyCode == nil {
-                updateFnDown(shortcut.matchesModifierState(event.modifierFlags))
+                updateFnDown(shortcut.matchesModifierState(event.modifierFlags), eventTime: event.timestamp)
             } else if isFnDown, !shortcut.matchesKeyEvent(event) {
-                updateFnDown(false)
+                updateFnDown(false, eventTime: event.timestamp)
             }
         case .keyDown:
             guard !event.isARepeat else { return }
             if shortcut.matchesKeyEvent(event) {
-                updateFnDown(true)
+                updateFnDown(true, eventTime: event.timestamp)
             }
         case .keyUp:
             if shortcut.keyCode == event.keyCode {
-                updateFnDown(false)
+                updateFnDown(false, eventTime: event.timestamp)
             }
         default:
             return
         }
     }
 
-    private func updateFnDown(_ nextFnDown: Bool) {
+    private func updateFnDown(_ nextFnDown: Bool, eventTime: TimeInterval? = nil) {
         guard nextFnDown != isFnDown else { return }
 
+        PerformanceTrace.signposter.emitEvent("ShortcutTransition", "down=\(nextFnDown) eventUptime=\(eventTime ?? -1)")
         isFnDown = nextFnDown
         if nextFnDown, shortcut.keyCode == nil {
             startModifierStateReconciliation()

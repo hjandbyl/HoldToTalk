@@ -3,6 +3,7 @@ import Foundation
 @MainActor
 final class DictationSession {
     let id = UUID()
+    let traceID = PerformanceTrace.signposter.makeSignpostID()
     let configuration: SessionConfiguration
     let capture: any RecordingCapture
     let cloud: (any CloudRecognizing)?
@@ -78,6 +79,7 @@ final class DictationCoordinator {
     }
 
     func start(_ configuration: SessionConfiguration) {
+        PerformanceTrace.signposter.emitEvent("CoordinatorPress")
         guard !shuttingDown else { return }
         if let active {
             if active.phase == .stopping {
@@ -103,6 +105,7 @@ final class DictationCoordinator {
             cloud: configuration.engine.isCloud ? makeCloud(configuration) : nil, startedAt: pressedAt)
         sessions.append(session)
         active = session
+        PerformanceTrace.signposter.emitEvent("SessionBegin", id: session.traceID, "session=\(session.id.uuidString)")
         overlaySessionID = session.id
         hideTask?.cancel()
         recording.liveTranscription.update("")
@@ -144,6 +147,7 @@ final class DictationCoordinator {
         let audio = session.audio
         let id = session.id
         let clock = clock
+        let traceID = session.traceID
         let audioHandler: (@Sendable (Data) -> Void)?
         if configuration.engine.isCloud {
             audioHandler = { [weak self] chunk in
@@ -163,6 +167,7 @@ final class DictationCoordinator {
                     Task { @MainActor in await self?.failActive(id: id, error: error) }
                 }, firstFrame: { [weak self] in
                     let time = clock.now()
+                    PerformanceTrace.signposter.emitEvent("FirstCapturedFrame", id: traceID)
                     Task { @MainActor in self?.sessions.first { $0.id == id }?.firstFrameAt = time }
                 })
             session.file = url
@@ -182,6 +187,7 @@ final class DictationCoordinator {
     func pause() { pendingStart = nil; release() }
 
     func release() {
+        PerformanceTrace.signposter.emitEvent("CoordinatorRelease")
         if pendingStart != nil {
             pendingStart?.releasedAt = clock.now()
             return
@@ -192,6 +198,7 @@ final class DictationCoordinator {
 
     private func release(_ session: DictationSession, at time: TimeInterval) {
         session.releasedAt = time
+        PerformanceTrace.signposter.emitEvent("TailWaitBegin", id: session.traceID)
         session.stopTask = Task { [weak self] in
             do {
                 if session.configuration.tailPadding > 0 { try await self?.clock.sleep(for: session.configuration.tailPadding) }
@@ -204,8 +211,10 @@ final class DictationCoordinator {
     private func finishCapture(_ session: DictationSession) async {
         guard active?.id == session.id, session.phase != .stopping else { return }
         session.phase = .stopping
+        PerformanceTrace.signposter.emitEvent("CaptureStopBegin", id: session.traceID)
         let duration = (session.releasedAt ?? clock.now()) - session.startedAt
         let captured = await stopCapture(session, duration: duration)
+        PerformanceTrace.signposter.emitEvent("CaptureStopEnd", id: session.traceID)
         guard active?.id == session.id, !session.finishingFailure else { return }
         active = nil
         recording.inputVisualization.reset()
@@ -315,6 +324,7 @@ final class DictationCoordinator {
         session.result = session.cancelled ? .failure(CancellationError()) : result
         session.resultAt = clock.now()
         session.phase = .waitingForInsertion
+        PerformanceTrace.signposter.emitEvent("CoordinatorResult", id: session.traceID)
         if case .failure(let error) = session.result {
             if session.terminationReason == "completed" { session.terminationReason = DictationError.category(error) }
             cleanupAudio(session, success: false)
@@ -341,7 +351,9 @@ final class DictationCoordinator {
                     let text = TranscriptPolicy.finalize(try result.get(), removingTrailingPeriod: session.configuration.removesTrailingSentencePeriod)
                     self.recording.lastTranscript = text
                     if !text.isEmpty, session.configuration.autoPaste {
+                        PerformanceTrace.signposter.emitEvent("InsertionBegin", id: session.traceID)
                         let insertion = try await self.injector.insert(text, target: session.configuration.target)
+                        PerformanceTrace.signposter.emitEvent("InsertionReturned", id: session.traceID)
                         insertionMilliseconds = (self.clock.now() - (session.resultAt ?? self.clock.now())) * 1_000
                         outcome = insertion == .accessibilityWrite ? "written" : "eventsPosted"
                     } else { outcome = text.isEmpty ? "empty" : "ready" }

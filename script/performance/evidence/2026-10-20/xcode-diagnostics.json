@@ -1,0 +1,53 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"content\":\"No issues found in 'HoldToTalk\\/Services\\/DefaultAudioEnginePool.swift'.\",\"diagnosticsCount\":0,\"filePath\":\"HoldToTalk\\/Services\\/DefaultAudioEnginePool.swift\",\"success\":true}"
+        }
+      ],
+      "structuredContent": {
+        "content": "No issues found in 'HoldToTalk/Services/DefaultAudioEnginePool.swift'.",
+        "diagnosticsCount": 0,
+        "filePath": "HoldToTalk/Services/DefaultAudioEnginePool.swift",
+        "success": true
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"content\":\"No issues found in 'HoldToTalk\\/Services\\/AudioRecorder.swift'.\",\"diagnosticsCount\":0,\"filePath\":\"HoldToTalk\\/Services\\/AudioRecorder.swift\",\"success\":true}"
+        }
+      ],
+      "structuredContent": {
+        "content": "No issues found in 'HoldToTalk/Services/AudioRecorder.swift'.",
+        "diagnosticsCount": 0,
+        "filePath": "HoldToTalk/Services/AudioRecorder.swift",
+        "success": true
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"content\":\"No issues found in 'HoldToTalk\\/Services\\/StreamingRecognitionSession.swift'.\",\"diagnosticsCount\":0,\"filePath\":\"HoldToTalk\\/Services\\/StreamingRecognitionSession.swift\",\"success\":true}"
+        }
+      ],
+      "structuredContent": {
+        "content": "No issues found in 'HoldToTalk/Services/StreamingRecognitionSession.swift'.",
+        "diagnosticsCount": 0,
+        "filePath": "HoldToTalk/Services/StreamingRecognitionSession.swift",
+        "success": true
+      }
+    }
+  }
+]

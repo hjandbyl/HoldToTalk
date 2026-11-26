@@ -1,0 +1,50 @@
+{
+  "canonicalCommands": [
+    {
+      "command": "./script/test.sh",
+      "exitCode": 0
+    },
+    {
+      "command": "./script/test.sh -c release",
+      "exitCode": 0
+    },
+    {
+      "command": "./script/build_and_run.sh build",
+      "exitCode": 0
+    },
+    {
+      "command": "./script/build_and_run.sh --verify",
+      "exitCode": 0
+    }
+  ],
+  "testsPerConfiguration": {
+    "executed": 71,
+    "passed": 66,
+    "optInSkipped": 5,
+    "failed": 0
+  },
+  "staticCommands": [
+    {
+      "command": "bash -n script/performance/compare_capture.sh",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 -m py_compile script/performance/summarize.py script/performance/trace_phases.py script/performance/profile_capture.py",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "profileScript": {
+    "exitCode": 0,
+    "realCaptureCount": 24,
+    "log": "reproduction-script.log",
+    "trace": "reproduction-smoke.trace"
+  },
+  "summaryReproduction": {
+    "matchesRecordedSummary": true
+  },
+  "note": "Command exit codes observed in the execution session. --verify only checks application process survival. See REPORT.md for separately exercised workflows and gaps."
+}

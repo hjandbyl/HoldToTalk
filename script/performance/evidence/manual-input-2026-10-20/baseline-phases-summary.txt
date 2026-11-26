@@ -1,0 +1,5 @@
+CaptureConfigure n/median/min/max 24 54.749 40.208 61.232
+CaptureHardwareStart n/median/min/max 24 60.071 56.623 63.744
+HALConfigure n/median/min/max 24 53.609 38.576 60.095
+HALDispose n/median/min/max 23 13.914 10.726 18.246
+HALInitialize n/median/min/max 24 13.372 9.862 15.082

@@ -1,0 +1,4 @@
+Using ad-hoc signing for HoldToTalk.
+warning: Accessibility permissions may need to be re-granted after each rebuild because ad-hoc signatures are not stable for TCC.
+/Users/hanjian/Desktop/HoldToTalk/dist-adhoc/HoldToTalk.app: replacing existing signature
+Built /Users/hanjian/Desktop/HoldToTalk/dist-adhoc/HoldToTalk.app using Xcode Release configuration.

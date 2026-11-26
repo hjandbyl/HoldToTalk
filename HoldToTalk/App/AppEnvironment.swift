@@ -14,6 +14,8 @@ final class AppEnvironment: GlobalFnKeyMonitorDelegate {
     let diagnostics: DiagnosticsStore
     let dictation: DictationCoordinator
     private let local: any LocalRecognizing
+    private let captureEnginePool: DefaultAudioEnginePool
+    private let captureUnitPool: AudioInputUnitPool<AudioUnitInputCapture>
     private let keyMonitor = GlobalFnKeyMonitor()
     private let cloudFactory: CloudSessionFactory
     private let overlay: TranscriptionOverlayController
@@ -37,6 +39,8 @@ final class AppEnvironment: GlobalFnKeyMonitorDelegate {
         let local = SherpaOnnxClient()
         let models = ModelLibraryStore(settings: settings, recognizer: local)
         let cloudFactory = CloudSessionFactory(credentials: credentials, settings: settings)
+        let captureEnginePool = DefaultAudioEnginePool()
+        let captureUnitPool = AudioInputUnitPool<AudioUnitInputCapture>()
         self.settings = settings
         self.credentials = credentials
         self.devices = devices
@@ -45,8 +49,11 @@ final class AppEnvironment: GlobalFnKeyMonitorDelegate {
         self.local = local
         self.models = models
         self.cloudFactory = cloudFactory
+        self.captureEnginePool = captureEnginePool
+        self.captureUnitPool = captureUnitPool
         dictation = DictationCoordinator(recording: recording, diagnostics: diagnostics,
-            makeCapture: { AudioCaptureService() }, makeCloud: { cloudFactory.take($0) },
+            makeCapture: { AudioCaptureService(enginePool: captureEnginePool, unitPool: captureUnitPool) },
+            makeCloud: { cloudFactory.take($0) },
             local: local, injector: TextInjector())
         overlay = TranscriptionOverlayController(recording: recording)
         recordingSubscription = recording.$isRecording.removeDuplicates().sink { [weak self] active in
@@ -125,7 +132,7 @@ final class AppEnvironment: GlobalFnKeyMonitorDelegate {
     }
     func setListeningEnabled(_ enabled: Bool) {
         settings.isEnabled = enabled
-        if !enabled { dictation.pause(); keyMonitor.stop(); cloudFactory.reset() }
+        if !enabled { dictation.pause(); keyMonitor.stop(); cloudFactory.reset(); captureEnginePool.clear(); captureUnitPool.clear() }
         else { devices.refresh(); prepareRecognition() }
         if !recording.isRecording && !recording.isTranscribing { updateIdleStatus() }
     }
@@ -163,6 +170,7 @@ final class AppEnvironment: GlobalFnKeyMonitorDelegate {
         guard !stopping else { return }
         let permissionState = (devices.hasMicrophonePermission ? 1 : 0) | (devices.hasAccessibilityPermission ? 2 : 0)
         let permissionsChanged = previousPermissionState != permissionState
+        if permissionsChanged { captureEnginePool.clear(); captureUnitPool.clear() }
         previousPermissionState = permissionState
         if recording.isRecording {
             let missingDevice = dictation.activeInputDeviceUID.map { uid in !devices.availableInputDevices.contains { $0.id == uid } } ?? false
@@ -229,6 +237,8 @@ final class AppEnvironment: GlobalFnKeyMonitorDelegate {
         await cloudFactory.shutdown()
         prewarmTask?.cancel()
         await dictation.shutdown()
+        await captureEnginePool.shutdown()
+        await captureUnitPool.shutdown()
         await models.shutdown()
         await prewarmTask?.value
         await local.clearCache()

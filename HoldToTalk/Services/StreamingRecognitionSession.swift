@@ -35,6 +35,7 @@ final class URLSessionWebSocketTransport: WebSocketTransport, @unchecked Sendabl
 
 /// Single-use connection, transferred from prewarming to exactly one dictation session.
 actor StreamingRecognitionSession: CloudRecognizing {
+    private let traceID = PerformanceTrace.signposter.makeSignpostID()
     private let engine: RecognitionEngine
     private let apiKey: String
     private let qwenModel: QwenSpeechModel
@@ -152,6 +153,8 @@ actor StreamingRecognitionSession: CloudRecognizing {
     }
 
     func finish(finalAudio: Data?) async throws -> String {
+        let finishing = PerformanceTrace.signposter.beginInterval("CloudFinish", id: traceID)
+        defer { PerformanceTrace.signposter.endInterval("CloudFinish", finishing) }
         do {
             if engine == .volcengine {
                 try await send(.data(VolcengineWireProtocol.audioRequest(payload: finalAudio ?? Data(), isFinal: true)))
@@ -164,6 +167,7 @@ actor StreamingRecognitionSession: CloudRecognizing {
                     try await send(.string(QwenWireProtocol.finishMessage()))
                 }
             }
+            PerformanceTrace.signposter.emitEvent("CloudFinalSendReturned", id: traceID)
             let finalResult = finalResult
             let text = try await withDictationTimeout(seconds: engine == .volcengine ? 2 : 5, clock: clock) {
                 try await finalResult.value()
@@ -207,6 +211,7 @@ actor StreamingRecognitionSession: CloudRecognizing {
             handler?(.update(update))
         }
         if response?.isFinalResponse == true {
+            PerformanceTrace.signposter.emitEvent("CloudFinalResponse", id: traceID)
             finalResult.resolve(.success(latestDefiniteText.isEmpty ? latestText : latestDefiniteText))
             return true
         }
@@ -232,6 +237,7 @@ actor StreamingRecognitionSession: CloudRecognizing {
             if let update = qwenTranscript.update(sentence) { handler?(.update(update)) }
         case .finished:
             guard qwenStarted, qwenFinishRequested else { throw DictationError.incompleteResult }
+            PerformanceTrace.signposter.emitEvent("CloudFinalResponse", id: traceID)
             finalResult.resolve(.success(try qwenTranscript.finalText()))
             return true
         }

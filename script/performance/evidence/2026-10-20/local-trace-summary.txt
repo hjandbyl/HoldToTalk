@@ -1,0 +1,4 @@
+LocalDecode n/median/min/max 20 86.894 85.977 108.887
+LocalModelLoad n/median/min/max 1 545.309 545.309 545.309
+LocalQueueWait n/median/min/max 22 0.011 0.008 0.123
+LocalTranscribe n/median/min/max 20 90.1 89.165 120.454

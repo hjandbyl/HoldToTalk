@@ -1,0 +1,12 @@
+{
+  "configure_thread_state_ms": {
+    "Unknown": 0.0,
+    "Blocked": 2636.3159899999855,
+    "Runnable": 17.423795000000283,
+    "Running": 87.74744100000022,
+    "Interrupted": 0.5871989999999992,
+    "Idle": 0.0,
+    "Preempted": 3.052615000000002
+  },
+  "intervals": 25
+}

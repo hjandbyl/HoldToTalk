@@ -1,0 +1,542 @@
+[
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 1273132208,
+    "ms": 113.637083
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 1334027375,
+    "ms": 60.795584
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 2076125541,
+    "ms": 109.023208
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 2136319625,
+    "ms": 60.077209
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 2894155791,
+    "ms": 112.629916
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 2954907750,
+    "ms": 60.630625
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 3679219541,
+    "ms": 101.94625
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 3741371541,
+    "ms": 62.056041
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 4490279666,
+    "ms": 112.972291
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 4549230625,
+    "ms": 58.857
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 5305501625,
+    "ms": 112.61475
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 5364083750,
+    "ms": 58.48975
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 6139130583,
+    "ms": 118.185375
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 6198818333,
+    "ms": 59.58975
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 6962230500,
+    "ms": 109.813167
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 7021278541,
+    "ms": 58.953375
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 7770801208,
+    "ms": 113.601708
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 7829818875,
+    "ms": 58.9185
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 8550674250,
+    "ms": 99.956792
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 8613150791,
+    "ms": 62.384458
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 9379467125,
+    "ms": 118.812917
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 9439352416,
+    "ms": 59.790916
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 10201949250,
+    "ms": 114.335542
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 10262777583,
+    "ms": 60.726333
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 11043375041,
+    "ms": 123.545083
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 11103394833,
+    "ms": 59.900167
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 11841267458,
+    "ms": 105.499542
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 11900522541,
+    "ms": 59.141708
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 12673488750,
+    "ms": 112.223459
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 12733073000,
+    "ms": 59.422584
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 13498053458,
+    "ms": 108.104542
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 13558374250,
+    "ms": 60.221334
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 14293149916,
+    "ms": 94.482458
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 14352098000,
+    "ms": 58.855542
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 15109548541,
+    "ms": 110.124333
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 15170029000,
+    "ms": 60.352834
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 15928165166,
+    "ms": 106.064333
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 15987376625,
+    "ms": 59.112625
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 16741039125,
+    "ms": 115.220834
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 16799396750,
+    "ms": 58.264334
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 17536227208,
+    "ms": 103.363792
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 17596482000,
+    "ms": 60.152625
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 18356577583,
+    "ms": 116.5795
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 18418432833,
+    "ms": 61.753458
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 19194661833,
+    "ms": 117.440792
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 19253588625,
+    "ms": 58.825959
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 20028323666,
+    "ms": 115.833125
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 20087098708,
+    "ms": 58.673375
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureConfigure",
+    "end_ns": 20833508375,
+    "ms": 103.874709
+  },
+  {
+    "pool": 0,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 20892619625,
+    "ms": 59.026584
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 1239111166,
+    "ms": 70.111416
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 1301928583,
+    "ms": 62.6965
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 2007960958,
+    "ms": 53.570417
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 2071256000,
+    "ms": 63.175042
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 2785627458,
+    "ms": 68.599083
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 2848945916,
+    "ms": 63.193375
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 3548501875,
+    "ms": 66.425459
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 3613791208,
+    "ms": 65.125625
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 4312557083,
+    "ms": 52.725
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 4373710083,
+    "ms": 61.055
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 5074500500,
+    "ms": 63.300709
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 5137507000,
+    "ms": 62.883834
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 5815912250,
+    "ms": 57.213375
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 5877729875,
+    "ms": 61.710084
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 6592201166,
+    "ms": 66.907875
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 6656414375,
+    "ms": 64.10175
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 7372449041,
+    "ms": 73.568458
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 7439791416,
+    "ms": 67.171958
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 8154512708,
+    "ms": 66.15525
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 8216111208,
+    "ms": 61.474792
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 8909528875,
+    "ms": 59.328084
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 8970478416,
+    "ms": 60.828
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 9677894208,
+    "ms": 70.53825
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 9740690208,
+    "ms": 62.684708
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 10442838583,
+    "ms": 55.1335
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 10504502875,
+    "ms": 61.567292
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 11191816166,
+    "ms": 54.375666
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 11256856625,
+    "ms": 64.922042
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 11952229375,
+    "ms": 51.270459
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 12016321000,
+    "ms": 63.96175
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 12732206291,
+    "ms": 67.427208
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 12795500083,
+    "ms": 63.186958
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 13509807833,
+    "ms": 66.768583
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 13572733083,
+    "ms": 62.790292
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 14265804625,
+    "ms": 50.818875
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 14326292041,
+    "ms": 60.38575
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 15041977291,
+    "ms": 69.121041
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 15106222208,
+    "ms": 64.113125
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureConfigure",
+    "end_ns": 15803164333,
+    "ms": 64.508333
+  },
+  {
+    "pool": 1,
+    "phase": "CaptureHardwareStart",
+    "end_ns": 15866539583,
+    "ms": 63.235375
+  }
+]

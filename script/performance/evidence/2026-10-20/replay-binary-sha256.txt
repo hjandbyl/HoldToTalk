@@ -1,0 +1,1 @@
+19856b7f75fc511ae6a3e505504d296d1ba7e142d66b0dc80dc1c6adf0393dfd  .build/performance/2026-10-20/candidate-release/HoldToTalkTests.xctest/Contents/MacOS/HoldToTalkTests

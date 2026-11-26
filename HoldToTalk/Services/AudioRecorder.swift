@@ -17,6 +17,11 @@ final class AudioRecorder: @unchecked Sendable {
         qos: .userInitiated
     )
     private let spectrumAnalyzer = AudioSpectrumAnalyzer()
+    private let enginePool: DefaultAudioEnginePool?
+    private let unitPool: AudioInputUnitPool<AudioUnitInputCapture>?
+    private var engineLease: DefaultAudioEnginePool.Lease?
+    private var unitLease: AudioInputUnitPool<AudioUnitInputCapture>.Lease?
+    private var captureStarted = false
     private var captureBackend: AudioCaptureBackend?
     private var captureBuffer: AudioCaptureBuffer?
     private var failureHandler: (@Sendable (Error) -> Void)?
@@ -45,6 +50,11 @@ final class AudioRecorder: @unchecked Sendable {
     private static let streamingChunkByteCount = 3_200
     private static let inputAnalysisUpdatesPerSecond = 24.0
     static let spectrumBandCount = 18
+
+    init(enginePool: DefaultAudioEnginePool? = nil, unitPool: AudioInputUnitPool<AudioUnitInputCapture>? = nil) {
+        self.enginePool = enginePool
+        self.unitPool = unitPool
+    }
 
     func captureSummary(heldDuration: TimeInterval) -> String {
         stateQueue.sync {
@@ -77,6 +87,7 @@ final class AudioRecorder: @unchecked Sendable {
 
         self.failureHandler = failureHandler
         self.firstFrameHandler = firstFrameHandler
+        captureStarted = false
         stateQueue.sync {
             audioFile = nil
             recordingURL = url
@@ -98,14 +109,22 @@ final class AudioRecorder: @unchecked Sendable {
         analysisQueue.async { [weak self] in self?.spectrumAnalyzer.reset() }
 
         do {
-            let captureBackend = try configuredCaptureBackend(inputDeviceUID: inputDeviceUID)
+            let captureBackend: AudioCaptureBackend
+            do {
+                let configuring = PerformanceTrace.signposter.beginInterval("CaptureConfigure", id: PerformanceTrace.signposter.makeSignpostID())
+                defer { PerformanceTrace.signposter.endInterval("CaptureConfigure", configuring) }
+                captureBackend = try configuredCaptureBackend(inputDeviceUID: inputDeviceUID)
+            }
             stateQueue.sync {
                 self.captureBackend = captureBackend
             }
             captureBuffer = try AudioCaptureBuffer(format: captureBackend.format, consume: { [weak self] buffer in
                 self?.write(buffer)
             }, failure: { [weak self] error in self?.failureHandler?(error) }, firstFrame: { [weak self] in self?.firstFrameHandler?() })
+            let starting = PerformanceTrace.signposter.beginInterval("CaptureHardwareStart", id: PerformanceTrace.signposter.makeSignpostID())
+            defer { PerformanceTrace.signposter.endInterval("CaptureHardwareStart", starting) }
             try captureBackend.start()
+            captureStarted = true
             return url
         } catch {
             _ = stop()
@@ -127,15 +146,18 @@ final class AudioRecorder: @unchecked Sendable {
             voiceProcessingDescription = L10n.tr("direct microphone capture")
         }
 
-        return .audioUnit(
-            try AudioUnitInputCapture(deviceID: device.deviceID) { [weak self] buffer in
-                self?.captureBuffer?.append(buffer)
-            }
-        )
+        unitLease = unitPool?.take(for: AudioInputUnitConfiguration.current(device: device))
+        let handler: AudioUnitInputCapture.BufferHandler = { [weak self] buffer in self?.captureBuffer?.append(buffer) }
+        if let unit = unitLease?.resource {
+            unit.bind(handler)
+            return .audioUnit(unit)
+        }
+        return .audioUnit(try AudioUnitInputCapture(deviceID: device.deviceID, bufferHandler: handler))
     }
 
     private func configuredDefaultEngine() throws -> AVAudioEngine {
-        let engine = AVAudioEngine()
+        engineLease = enginePool?.take(for: AudioDeviceInspector.defaultInputDevice()?.id)
+        let engine = engineLease?.engine ?? AVAudioEngine()
         let inputNode = engine.inputNode
         configureVoiceProcessing(on: inputNode)
 
@@ -187,6 +209,18 @@ final class AudioRecorder: @unchecked Sendable {
             return (url, runningCaptureBackend)
         }
 
+        if case .engine(let engine) = result.captureBackend, captureStarted, failure == nil, let engineLease {
+            enginePool?.put(engine, lease: engineLease)
+        }
+        if case .audioUnit(let unit) = result.captureBackend, captureStarted, failure == nil,
+           unit.isReusable, let unitLease, let configuration = unitLease.configuration {
+            let current = AudioDeviceInspector.inputDevice(uid: configuration.deviceUID)
+                .flatMap(AudioInputUnitConfiguration.current(device:))
+            unitPool?.put(unit, lease: unitLease, current: current)
+        }
+        engineLease = nil
+        unitLease = nil
+        captureStarted = false
         return result.url
     }
 

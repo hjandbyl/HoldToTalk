@@ -48,4 +48,47 @@ static inline bool HTTAudioQueueClosed(void *state) {
 static inline void HTTAudioQueueClose(void *state) {
     atomic_store_explicit(&((HTTAudioQueueState *)state)->closed, true, memory_order_relaxed);
 }
+
+// A stopped HAL unit can be rebound only after all callbacks from its previous
+// session have returned. The realtime side never takes a lock or waits.
+typedef struct {
+    _Atomic(uint64_t) callbacks; // Low bit: closed; remaining bits: readers * 2.
+    _Atomic(bool) failed;
+} HTTAudioCallbackGate;
+static inline void *HTTAudioCallbackGateCreate(void) {
+    HTTAudioCallbackGate *gate = calloc(1, sizeof(HTTAudioCallbackGate));
+    if (gate) {
+        atomic_init(&gate->callbacks, 1);
+        atomic_init(&gate->failed, false);
+    }
+    return gate;
+}
+static inline void HTTAudioCallbackGateDestroy(void *gate) { free(gate); }
+static inline bool HTTAudioCallbackEnter(void *pointer) {
+    HTTAudioCallbackGate *gate = pointer;
+    uint64_t previous = atomic_fetch_add_explicit(&gate->callbacks, 2, memory_order_acq_rel);
+    if (!(previous & 1)) return true;
+    atomic_fetch_sub_explicit(&gate->callbacks, 2, memory_order_release);
+    return false;
+}
+static inline void HTTAudioCallbackLeave(void *pointer) {
+    atomic_fetch_sub_explicit(&((HTTAudioCallbackGate *)pointer)->callbacks, 2, memory_order_release);
+}
+static inline void HTTAudioCallbackClose(void *pointer) {
+    atomic_fetch_or_explicit(&((HTTAudioCallbackGate *)pointer)->callbacks, 1, memory_order_acq_rel);
+}
+static inline bool HTTAudioCallbackDrained(void *pointer) {
+    return atomic_load_explicit(&((HTTAudioCallbackGate *)pointer)->callbacks, memory_order_acquire) == 1;
+}
+static inline bool HTTAudioCallbackTryOpen(void *pointer) {
+    uint64_t closed = 1;
+    return atomic_compare_exchange_strong_explicit(&((HTTAudioCallbackGate *)pointer)->callbacks,
+        &closed, 0, memory_order_acq_rel, memory_order_acquire);
+}
+static inline void HTTAudioCallbackSetFailed(void *pointer, bool failed) {
+    atomic_store_explicit(&((HTTAudioCallbackGate *)pointer)->failed, failed, memory_order_relaxed);
+}
+static inline bool HTTAudioCallbackFailed(void *pointer) {
+    return atomic_load_explicit(&((HTTAudioCallbackGate *)pointer)->failed, memory_order_relaxed);
+}
 #endif

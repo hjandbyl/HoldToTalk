@@ -137,11 +137,13 @@ final class TextInjector: TextInserting {
             return false
         }
 
-        return AXUIElementSetAttributeValue(
+        let succeeded = AXUIElementSetAttributeValue(
             focusedElement,
             kAXSelectedTextAttribute as CFString,
             text as CFTypeRef
         ) == .success
+        if succeeded { PerformanceTrace.signposter.emitEvent("AXWriteReturned") }
+        return succeeded
     }
 
     private func postUnicodeKeyboardInput(_ text: String, targetPID: pid_t) -> Bool {
@@ -166,6 +168,7 @@ final class TextInjector: TextInserting {
         keyUp.flags = []
         keyDown.postToPid(targetPID)
         keyUp.postToPid(targetPID)
+        PerformanceTrace.signposter.emitEvent("UnicodeEventsPosted")
         return true
     }
 
@@ -229,6 +232,7 @@ final class TextInjector: TextInserting {
 
         keyDown.postToPid(targetPID)
         keyUp.postToPid(targetPID)
+        PerformanceTrace.signposter.emitEvent("PasteEventsPosted")
         return true
     }
 }

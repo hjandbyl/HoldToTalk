@@ -1,0 +1,61 @@
+{
+  "canonicalTests": {
+    "debug": {
+      "passed": 73,
+      "optInSkipped": 6,
+      "failed": 0
+    },
+    "releaseStrictConcurrency": {
+      "passed": 73,
+      "optInSkipped": 6,
+      "failed": 0
+    },
+    "threadSanitizer": {
+      "passed": 13,
+      "failed": 0
+    }
+  },
+  "hardwareFinalIntegrity": {
+    "freshProcesses": 8,
+    "captures": 48,
+    "allPassed": true,
+    "holdSeconds": 0.22
+  },
+  "formalFileCapture": {
+    "processes": 12,
+    "captures": 108,
+    "allPassed": true
+  },
+  "formalStreamingCapture": {
+    "processes": 12,
+    "captures": 108,
+    "allPassed": true,
+    "integrityAssertions": true
+  },
+  "canonicalPackaging": [
+    {
+      "command": "./script/build_and_run.sh --adhoc",
+      "exitCode": 0
+    },
+    {
+      "command": "HOLDTOTALK_SIGNING_MODE=adhoc ./script/build_and_run.sh --verify",
+      "exitCode": 0
+    }
+  ],
+  "artifact": {
+    "version": "0.2.5",
+    "build": "40",
+    "configuration": "Release",
+    "signature": "adhoc",
+    "architecture": "arm64",
+    "codesignDeepStrictExitCode": 0,
+    "zipCRCExitCode": 0,
+    "zipBinaryMatchesApp": true
+  },
+  "caveat": "A short first capture failed in earlier fresh-process checks with reuse both off and on, and with callback gating disabled. Later fresh-process checks passed. Root cause is unknown; discarded converter experiments are retained separately.",
+  "rejectedChanges": [
+    "Earlier converter construction",
+    "Throwaway conversion prewarm: failed to establish causality in alternating old/new replay"
+  ],
+  "verificationScope": "--verify is launch only. No physical shortcut -> recognizer -> screen-pixel end-to-end claim."
+}

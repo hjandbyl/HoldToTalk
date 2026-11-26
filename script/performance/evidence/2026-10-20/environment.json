@@ -1,0 +1,15 @@
+{
+  "baseCommit": "590623c4730399b81531eae9c89df166ca6f9d07",
+  "date": "2026-10-20",
+  "timezone": "Asia/Shanghai",
+  "hardware": "Apple M2 Pro, 10 cores, 16 GiB",
+  "os": "macOS 27.0.1 (26A434)",
+  "xcode": "27.1 (27A9275)",
+  "swift": "6.4",
+  "build": "SwiftPM Release, arm64",
+  "input": "Wireless Mic Rx, default AVAudioEngine, 48000 Hz, 2 channels, Voice Isolation",
+  "power": "AC Power, no reported thermal/performance warning at inspection",
+  "model": "sensevoice-2024-07-17-int8, cpu, 4 threads, greedy_search, auto, use_itn=1",
+  "comparison": "3 ABBA blocks, 9 captures/process, same optimized binary, stopped engine pool injection off/on",
+  "rawEvidenceRoot": "/Users/hanjian/Desktop/HoldToTalk/.build/performance/2026-10-20"
+}

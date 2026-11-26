@@ -100,7 +100,11 @@ final class AudioCaptureBuffer: @unchecked Sendable {
 
 final class AudioCaptureService: RecordingCapture, @unchecked Sendable {
     private let queue = DispatchQueue(label: "HoldToTalk.capture.lifecycle", qos: .userInitiated)
-    private let recorder = AudioRecorder()
+    private let recorder: AudioRecorder
+
+    init(enginePool: DefaultAudioEnginePool? = nil, unitPool: AudioInputUnitPool<AudioUnitInputCapture>? = nil) {
+        recorder = AudioRecorder(enginePool: enginePool, unitPool: unitPool)
+    }
 
     func start(inputDeviceUID: String?, audio: (@Sendable (Data) -> Void)?,
                analysis: @escaping @Sendable (AudioInputAnalysis) -> Void,

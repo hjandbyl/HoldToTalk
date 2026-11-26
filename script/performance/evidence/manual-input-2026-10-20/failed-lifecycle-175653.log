@@ -1,0 +1,25 @@
+Test Suite 'Selected tests' started at 2026-10-20 17:56:52.217.
+Test Suite 'HoldToTalkTests.xctest' started at 2026-10-20 17:56:52.218.
+Test Suite 'PerformanceReplayTests' started at 2026-10-20 17:56:52.218.
+Test Case '-[HoldToTalkTests.PerformanceReplayTests testExplicitCaptureLifecycle]' started.
+2026-10-20 17:56:52.492 xctest[28024:828913] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+PERF {"channels":2,"clearedDuringCapture":false,"cpuMs":98.483000000000004,"device":"Wireless Mic Rx","fileEquivalentPCMBytes":341.33333333333331,"frames":512,"index":0,"name":"explicitLifecycle","pid":28024,"processPeakRSSBytes":37928960,"residentBytes":37388288,"sampleRate":48000,"streamedBytes":330,"uptime":27803.170668333336,"variant":"unspecified"}
+2026-10-20 17:56:52.856 xctest[28024:828978] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+/Users/hanjian/Desktop/HoldToTalk/Tests/HoldToTalkTests/PerformanceReplayTests.swift:249: error: -[HoldToTalkTests.PerformanceReplayTests testExplicitCaptureLifecycle] : XCTAssertGreaterThan failed: ("512") is not greater than ("8640")
+PERF {"channels":2,"clearedDuringCapture":false,"cpuMs":160.68000000000001,"device":"Wireless Mic Rx","fileEquivalentPCMBytes":7509.333333333333,"frames":11264,"index":1,"name":"explicitLifecycle","pid":28024,"processPeakRSSBytes":77725696,"residentBytes":65683456,"sampleRate":48000,"streamedBytes":7498,"uptime":27803.497220541667,"variant":"unspecified"}
+PERF {"channels":1,"clearedDuringCapture":false,"cpuMs":171.69200000000001,"device":"MacBook Pro麦克风","fileEquivalentPCMBytes":7850.6666666666661,"frames":11776,"index":2,"name":"explicitLifecycle","pid":28024,"processPeakRSSBytes":77725696,"residentBytes":65798144,"sampleRate":48000,"streamedBytes":7840,"uptime":27803.840096416669,"variant":"unspecified"}
+2026-10-20 17:56:53.554 xctest[28024:828912] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+PERF {"channels":2,"clearedDuringCapture":false,"cpuMs":182.41900000000001,"device":"Wireless Mic Rx","fileEquivalentPCMBytes":7509.333333333333,"frames":11264,"index":3,"name":"explicitLifecycle","pid":28024,"processPeakRSSBytes":77725696,"residentBytes":65830912,"sampleRate":48000,"streamedBytes":7498,"uptime":27804.195872666667,"variant":"unspecified"}
+2026-10-20 17:56:53.875 xctest[28024:828915] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+PERF {"channels":2,"clearedDuringCapture":true,"cpuMs":194.31800000000001,"device":"Wireless Mic Rx","fileEquivalentPCMBytes":7509.333333333333,"frames":11264,"index":4,"name":"explicitLifecycle","pid":28024,"processPeakRSSBytes":77725696,"residentBytes":66011136,"sampleRate":48000,"streamedBytes":7498,"uptime":27804.518139333333,"variant":"unspecified"}
+2026-10-20 17:56:54.234 xctest[28024:829076] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+PERF {"channels":2,"clearedDuringCapture":false,"cpuMs":205.13300000000001,"device":"Wireless Mic Rx","fileEquivalentPCMBytes":7509.333333333333,"frames":11264,"index":5,"name":"explicitLifecycle","pid":28024,"processPeakRSSBytes":77725696,"residentBytes":66076672,"sampleRate":48000,"streamedBytes":7498,"uptime":27804.874762041669,"variant":"unspecified"}
+PERF {"cpuMs":206.33799999999999,"name":"explicitUnavailableDeviceRejected","pid":28024,"processPeakRSSBytes":77725696,"residentBytes":66076672,"uptime":27804.876703375001,"variant":"unspecified"}
+PERF {"cpuMs":207.06,"name":"explicitLifecycleShutdown","pid":28024,"processPeakRSSBytes":77725696,"residentBytes":66076672,"secondaryDeviceExercised":true,"uptime":27804.878867625001,"variant":"unspecified"}
+Test Case '-[HoldToTalkTests.PerformanceReplayTests testExplicitCaptureLifecycle]' failed (2.268 seconds).
+Test Suite 'PerformanceReplayTests' failed at 2026-10-20 17:56:54.486.
+	 Executed 1 test, with 1 failure (0 unexpected) in 2.268 (2.269) seconds
+Test Suite 'HoldToTalkTests.xctest' failed at 2026-10-20 17:56:54.487.
+	 Executed 1 test, with 1 failure (0 unexpected) in 2.268 (2.269) seconds
+Test Suite 'Selected tests' failed at 2026-10-20 17:56:54.487.
+	 Executed 1 test, with 1 failure (0 unexpected) in 2.268 (2.270) seconds

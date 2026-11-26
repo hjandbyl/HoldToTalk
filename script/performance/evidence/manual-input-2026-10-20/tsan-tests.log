@@ -1,0 +1,87 @@
+Building for debugging...
+[Pre-planning 1 / 154]
+[Planning deferred tasks]
+[44 / 84]
+[46 / 85] CSherpaOnnx
+[51 / 93]
+[53 / 93] HoldToTalk_HoldToTalk
+[61 / 93] HoldToTalk-product
+[62 / 94] HoldToTalk
+[72 / 187]
+[73 / 187]
+[79 / 187] HoldToTalk-product
+[85 / 198]
+[87 / 198]
+[93 / 198]
+[95 / 198]
+[98 / 198]
+[104 / 198]
+[107 / 198]
+[109 / 198]
+[110 / 198]
+[123 / 198]
+[124 / 198]
+[130 / 198]
+[138 / 198]
+[140 / 198]
+[141 / 198]
+[142 / 198]
+[143 / 198]
+[144 / 198]
+[155 / 198] HoldToTalk-product
+[158 / 198] HoldToTalk-product
+[165 / 198] HoldToTalk
+[168 / 198] HoldToTalk
+[171 / 198] HoldToTalk
+[172 / 198] HoldToTalk
+[173 / 198] HoldToTalk
+[175 / 198] HoldToTalk
+[177 / 198] HoldToTalk
+[177 / 198] HoldToTalk-product
+[179 / 198] HoldToTalk
+[187 / 199] HoldToTalkTests-product
+[192 / 216]
+[193 / 216]
+[204 / 216] HoldToTalkTests-product
+[205 / 216] HoldToTalkTests-product
+[209 / 216] HoldToTalkTests-product
+[211 / 216] HoldToTalkTests-product
+Build complete! (21.30秒)
+Test Suite 'Selected tests' started at 2026-10-20 17:50:05.775.
+Test Suite 'HoldToTalkTests.xctest' started at 2026-10-20 17:50:05.777.
+Test Suite 'AudioInputUnitPoolTests' started at 2026-10-20 17:50:05.777.
+Test Case '-[HoldToTalkTests.AudioInputUnitPoolTests testClosingCallbackGatePreservesAcceptedFinalPCMAndSeparatesSessions]' started.
+Test Case '-[HoldToTalkTests.AudioInputUnitPoolTests testClosingCallbackGatePreservesAcceptedFinalPCMAndSeparatesSessions]' passed (0.005 seconds).
+Test Case '-[HoldToTalkTests.AudioInputUnitPoolTests testConcurrentCallbackCannotReadRetiredSessionDuringRebinding]' started.
+Test Case '-[HoldToTalkTests.AudioInputUnitPoolTests testConcurrentCallbackCannotReadRetiredSessionDuringRebinding]' passed (0.234 seconds).
+Test Case '-[HoldToTalkTests.AudioInputUnitPoolTests testExclusiveCheckoutAndDeviceBinding]' started.
+Test Case '-[HoldToTalkTests.AudioInputUnitPoolTests testExclusiveCheckoutAndDeviceBinding]' passed (0.001 seconds).
+Test Case '-[HoldToTalkTests.AudioInputUnitPoolTests testGateWaitsForInFlightCallbackAndResetsFailureNextSession]' started.
+Test Case '-[HoldToTalkTests.AudioInputUnitPoolTests testGateWaitsForInFlightCallbackAndResetsFailureNextSession]' passed (0.001 seconds).
+Test Case '-[HoldToTalkTests.AudioInputUnitPoolTests testReconnectedDeviceAndFormatChangesDiscardUnit]' started.
+Test Case '-[HoldToTalkTests.AudioInputUnitPoolTests testReconnectedDeviceAndFormatChangesDiscardUnit]' passed (0.001 seconds).
+Test Case '-[HoldToTalkTests.AudioInputUnitPoolTests testShutdownReleasesResourceAndRejectsOutstandingLease]' started.
+Test Case '-[HoldToTalkTests.AudioInputUnitPoolTests testShutdownReleasesResourceAndRejectsOutstandingLease]' passed (0.001 seconds).
+Test Case '-[HoldToTalkTests.AudioInputUnitPoolTests testUnavailableConfigurationAndLateReturnNeverRecache]' started.
+Test Case '-[HoldToTalkTests.AudioInputUnitPoolTests testUnavailableConfigurationAndLateReturnNeverRecache]' passed (0.000 seconds).
+Test Suite 'AudioInputUnitPoolTests' passed at 2026-10-20 17:50:06.020.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.242 (0.243) seconds
+Test Suite 'ConcurrencyPrimitiveTests' started at 2026-10-20 17:50:06.020.
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testCaptureOverflowIsExplicitAtClose]' started.
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testCaptureOverflowIsExplicitAtClose]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testCapturePoolCopiesReusableHardwareBufferAndDrainsTail]' started.
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testCapturePoolCopiesReusableHardwareBufferAndDrainsTail]' passed (0.005 seconds).
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testCloudBufferIsBoundedAndDeliversFailure]' started.
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testCloudBufferIsBoundedAndDeliversFailure]' passed (0.001 seconds).
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testFiveMinutesOfPCMThroughSingleConsumerRetainsOrder]' started.
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testFiveMinutesOfPCMThroughSingleConsumerRetainsOrder]' passed (0.349 seconds).
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testOneShotResolvesOnceAndCancelledWaiterDoesNotStealResult]' started.
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testOneShotResolvesOnceAndCancelledWaiterDoesNotStealResult]' passed (0.002 seconds).
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testRingWrapAndInterleavedPCMRemainOrdered]' started.
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testRingWrapAndInterleavedPCMRemainOrdered]' passed (0.079 seconds).
+Test Suite 'ConcurrencyPrimitiveTests' passed at 2026-10-20 17:50:06.458.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.436 (0.438) seconds
+Test Suite 'HoldToTalkTests.xctest' passed at 2026-10-20 17:50:06.458.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.678 (0.681) seconds
+Test Suite 'Selected tests' passed at 2026-10-20 17:50:06.458.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.678 (0.683) seconds

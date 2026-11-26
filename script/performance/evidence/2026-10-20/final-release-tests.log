@@ -1,0 +1,192 @@
+Building for production...
+[2 / 8]
+[5 / 9] HoldToTalk-product
+[7 / 11] HoldToTalk-product
+[14 / 20] HoldToTalk-product
+[15 / 20] HoldToTalk-product
+[18 / 22] HoldToTalkTests-product
+[20 / 24] HoldToTalkTests-product
+[23 / 28] HoldToTalkTests-product
+[25 / 28] HoldToTalkTests-product
+Build complete! (17.03秒)
+Test Suite 'All tests' started at 2026-10-20 17:21:42.723.
+Test Suite 'HoldToTalkTests.xctest' started at 2026-10-20 17:21:42.724.
+Test Suite 'AudioSpectrumAnalyzerTests' started at 2026-10-20 17:21:42.724.
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testBandIncludesEnergyBetweenThePreviouslySampledFFTBins]' started.
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testBandIncludesEnergyBetweenThePreviouslySampledFFTBins]' passed (0.001 seconds).
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testCompensationPreservesSyllableDynamics]' started.
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testCompensationPreservesSyllableDynamics]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testCopiesEveryChannelInPlanarAndInterleavedPCMWithoutChangingCapture]' started.
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testCopiesEveryChannelInPlanarAndInterleavedPCMWithoutChangingCapture]' passed (0.001 seconds).
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testDuplicateMonoAndOppositePhaseStereoPreserveDisplayEnergy]' started.
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testDuplicateMonoAndOppositePhaseStereoPreserveDisplayEnergy]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testEitherStereoChannelCanDriveTheWaveform]' started.
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testEitherStereoChannelCanDriveTheWaveform]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testEmptyInputHasNoAnalysisSamples]' started.
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testEmptyInputHasNoAnalysisSamples]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testIndependentStereoSourcesBothAppearInTheSpectrum]' started.
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testIndependentStereoSourcesBothAppearInTheSpectrum]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testNewRecordingResetsGainAfterChangingMicrophones]' started.
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testNewRecordingResetsGainAfterChangingMicrophones]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testQuietAndNormalMicrophonesHaveComparableDisplayLevelsAndSpectra]' started.
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testQuietAndNormalMicrophonesHaveComparableDisplayLevelsAndSpectra]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testSilenceAndQuietNoiseStayQuietAndDoNotIncreaseGain]' started.
+Test Case '-[HoldToTalkTests.AudioSpectrumAnalyzerTests testSilenceAndQuietNoiseStayQuietAndDoNotIncreaseGain]' passed (0.001 seconds).
+Test Suite 'AudioSpectrumAnalyzerTests' passed at 2026-10-20 17:21:42.728.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'ConcurrencyPrimitiveTests' started at 2026-10-20 17:21:42.728.
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testCaptureOverflowIsExplicitAtClose]' started.
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testCaptureOverflowIsExplicitAtClose]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testCapturePoolCopiesReusableHardwareBufferAndDrainsTail]' started.
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testCapturePoolCopiesReusableHardwareBufferAndDrainsTail]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testCloudBufferIsBoundedAndDeliversFailure]' started.
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testCloudBufferIsBoundedAndDeliversFailure]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testFiveMinutesOfPCMThroughSingleConsumerRetainsOrder]' started.
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testFiveMinutesOfPCMThroughSingleConsumerRetainsOrder]' passed (0.314 seconds).
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testOneShotResolvesOnceAndCancelledWaiterDoesNotStealResult]' started.
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testOneShotResolvesOnceAndCancelledWaiterDoesNotStealResult]' passed (0.001 seconds).
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testRingWrapAndInterleavedPCMRemainOrdered]' started.
+Test Case '-[HoldToTalkTests.ConcurrencyPrimitiveTests testRingWrapAndInterleavedPCMRemainOrdered]' passed (0.022 seconds).
+Test Suite 'ConcurrencyPrimitiveTests' passed at 2026-10-20 17:21:43.068.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.339 (0.340) seconds
+Test Suite 'DefaultAudioEnginePoolTests' started at 2026-10-20 17:21:43.068.
+Test Case '-[HoldToTalkTests.DefaultAudioEnginePoolTests testCheckoutTransfersExclusiveOwnership]' started.
+Test Case '-[HoldToTalkTests.DefaultAudioEnginePoolTests testCheckoutTransfersExclusiveOwnership]' passed (0.002 seconds).
+Test Case '-[HoldToTalkTests.DefaultAudioEnginePoolTests testClearRejectsLateReturnFromActiveSession]' started.
+Test Case '-[HoldToTalkTests.DefaultAudioEnginePoolTests testClearRejectsLateReturnFromActiveSession]' passed (0.001 seconds).
+Test Case '-[HoldToTalkTests.DefaultAudioEnginePoolTests testConfigurationChangeInvalidatesCacheAndOutstandingLease]' started.
+Test Case '-[HoldToTalkTests.DefaultAudioEnginePoolTests testConfigurationChangeInvalidatesCacheAndOutstandingLease]' passed (0.001 seconds).
+Test Case '-[HoldToTalkTests.DefaultAudioEnginePoolTests testDeviceChangeAndUnknownDeviceNeverReuseGraph]' started.
+Test Case '-[HoldToTalkTests.DefaultAudioEnginePoolTests testDeviceChangeAndUnknownDeviceNeverReuseGraph]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.DefaultAudioEnginePoolTests testShutdownReleasesCachedEngine]' started.
+Test Case '-[HoldToTalkTests.DefaultAudioEnginePoolTests testShutdownReleasesCachedEngine]' passed (0.000 seconds).
+Test Suite 'DefaultAudioEnginePoolTests' passed at 2026-10-20 17:21:43.073.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'DictationCoordinatorTests' started at 2026-10-20 17:21:43.073.
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testAdmissionLimitDoesNotStartNinthCapture]' started.
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testAdmissionLimitDoesNotStartNinthCapture]' passed (0.039 seconds).
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testBluetoothTailIsCancellableAndStopIsIdempotent]' started.
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testBluetoothTailIsCancellableAndStopIsIdempotent]' passed (0.010 seconds).
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testCaptureFailureStopsOnlyThatSession]' started.
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testCaptureFailureStopsOnlyThatSession]' passed (0.005 seconds).
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testFailedEarlierSegmentReleasesLaterResultWithoutFallback]' started.
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testFailedEarlierSegmentReleasesLaterResultWithoutFallback]' passed (0.013 seconds).
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testFailureDuringReleaseStopsHardwareOnce]' started.
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testFailureDuringReleaseStopsHardwareOnce]' passed (0.006 seconds).
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testHundredSegmentsReleaseAllSessionResources]' started.
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testHundredSegmentsReleaseAllSessionResources]' passed (0.637 seconds).
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testInsertionFailurePreservesTranscriptButCleansAudio]' started.
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testInsertionFailurePreservesTranscriptButCleansAudio]' passed (0.008 seconds).
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testLatePartialCannotChangeNewRecording]' started.
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testLatePartialCannotChangeNewRecording]' passed (0.007 seconds).
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testOverlappingRecordingsInsertInCaptureOrderAndUseSnapshots]' started.
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testOverlappingRecordingsInsertInCaptureOrderAndUseSnapshots]' passed (0.011 seconds).
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testPressAndReleaseDuringHardwareStopStartsNextSegment]' started.
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testPressAndReleaseDuringHardwareStopStartsNextSegment]' passed (0.005 seconds).
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testShortShortcutTapCancelsCloudAndDeletesFile]' started.
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testShortShortcutTapCancelsCloudAndDeletesFile]' passed (0.004 seconds).
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testShutdownDuringStartupDeletesFileAndNeverInserts]' started.
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testShutdownDuringStartupDeletesFileAndNeverInserts]' passed (0.001 seconds).
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testStartFailureDoesNotLeaveMicrophoneOrCloudSession]' started.
+Test Case '-[HoldToTalkTests.DictationCoordinatorTests testStartFailureDoesNotLeaveMicrophoneOrCloudSession]' passed (0.003 seconds).
+Test Suite 'DictationCoordinatorTests' passed at 2026-10-20 17:21:43.824.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.749 (0.751) seconds
+Test Suite 'PerformanceReplayTests' started at 2026-10-20 17:21:43.824.
+Test Case '-[HoldToTalkTests.PerformanceReplayTests testCaptureStartup]' started.
+/Users/hanjian/Desktop/HoldToTalk/Tests/HoldToTalkTests/PerformanceReplayTests.swift:14: -[HoldToTalkTests.PerformanceReplayTests testCaptureStartup] : Test skipped - Opt-in performance replay
+Test Case '-[HoldToTalkTests.PerformanceReplayTests testCaptureStartup]' skipped (0.001 seconds).
+Test Case '-[HoldToTalkTests.PerformanceReplayTests testCloudReplay]' started.
+/Users/hanjian/Desktop/HoldToTalk/Tests/HoldToTalkTests/PerformanceReplayTests.swift:14: -[HoldToTalkTests.PerformanceReplayTests testCloudReplay] : Test skipped - Opt-in performance replay
+Test Case '-[HoldToTalkTests.PerformanceReplayTests testCloudReplay]' skipped (0.000 seconds).
+Test Case '-[HoldToTalkTests.PerformanceReplayTests testCoordinatorReplay]' started.
+/Users/hanjian/Desktop/HoldToTalk/Tests/HoldToTalkTests/PerformanceReplayTests.swift:14: -[HoldToTalkTests.PerformanceReplayTests testCoordinatorReplay] : Test skipped - Opt-in performance replay
+Test Case '-[HoldToTalkTests.PerformanceReplayTests testCoordinatorReplay]' skipped (0.000 seconds).
+Test Case '-[HoldToTalkTests.PerformanceReplayTests testLocalReplay]' started.
+/Users/hanjian/Desktop/HoldToTalk/Tests/HoldToTalkTests/PerformanceReplayTests.swift:14: -[HoldToTalkTests.PerformanceReplayTests testLocalReplay] : Test skipped - Opt-in performance replay
+Test Case '-[HoldToTalkTests.PerformanceReplayTests testLocalReplay]' skipped (0.000 seconds).
+Test Case '-[HoldToTalkTests.PerformanceReplayTests testTargetReplay]' started.
+/Users/hanjian/Desktop/HoldToTalk/Tests/HoldToTalkTests/PerformanceReplayTests.swift:14: -[HoldToTalkTests.PerformanceReplayTests testTargetReplay] : Test skipped - Opt-in performance replay
+Test Case '-[HoldToTalkTests.PerformanceReplayTests testTargetReplay]' skipped (0.000 seconds).
+Test Suite 'PerformanceReplayTests' passed at 2026-10-20 17:21:43.826.
+	 Executed 5 tests, with 5 tests skipped and 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'StoreAndInsertionTests' started at 2026-10-20 17:21:43.826.
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testCredentialsDebounceIndependentlyAndDoNotTouchRealKeychain]' started.
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testCredentialsDebounceIndependentlyAndDoNotTouchRealKeychain]' passed (0.004 seconds).
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testInstallationRejectsIncompleteStagingAndPreservesValidModel]' started.
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testInstallationRejectsIncompleteStagingAndPreservesValidModel]' passed (0.002 seconds).
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testKeychainFailureDoesNotReplacePreviouslySavedKey]' started.
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testKeychainFailureDoesNotReplacePreviouslySavedKey]' passed (0.001 seconds).
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testMissingInsertionTargetFailsWithoutSendingEvents]' started.
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testMissingInsertionTargetFailsWithoutSendingEvents]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testModelInUseCannotBeDeleted]' started.
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testModelInUseCannotBeDeleted]' passed (0.001 seconds).
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testPasteboardSnapshotRestoresAllTypesAndProtectsUserCopy]' started.
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testPasteboardSnapshotRestoresAllTypesAndProtectsUserCopy]' passed (0.004 seconds).
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testQwenModelSelectionPersistsAndPreservesLegacyLanguageChoice]' started.
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testQwenModelSelectionPersistsAndPreservesLegacyLanguageChoice]' passed (0.002 seconds).
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testRecognitionEngineChangesFromCredentialSaveSurviveRestart]' started.
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testRecognitionEngineChangesFromCredentialSaveSurviveRestart]' passed (0.001 seconds).
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testRecognitionEngineDefaultsToDoubaoForMissingOrUnknownPreference]' started.
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testRecognitionEngineDefaultsToDoubaoForMissingOrUnknownPreference]' passed (0.001 seconds).
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testRecognitionEngineSelectionSurvivesRestart]' started.
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testRecognitionEngineSelectionSurvivesRestart]' passed (0.002 seconds).
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testSettingsPreserveExistingDefaultsKeysAndDefaultPunctuation]' started.
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testSettingsPreserveExistingDefaultsKeysAndDefaultPunctuation]' passed (0.002 seconds).
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testStaleDownloadProgressAndCompletionCannotOverwriteRestart]' started.
+Test Case '-[HoldToTalkTests.StoreAndInsertionTests testStaleDownloadProgressAndCompletionCannotOverwriteRestart]' passed (0.007 seconds).
+Test Suite 'StoreAndInsertionTests' passed at 2026-10-20 17:21:43.852.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.025 (0.026) seconds
+Test Suite 'StreamingRecognitionTests' started at 2026-10-20 17:21:43.852.
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testAudioSendTimeoutClosesConnectionAndReleasesSender]' started.
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testAudioSendTimeoutClosesConnectionAndReleasesSender]' passed (0.003 seconds).
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testCancelWhileWaitingForFinalDoesNotHang]' started.
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testCancelWhileWaitingForFinalDoesNotHang]' passed (0.002 seconds).
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testConnectionTimeoutCancelsTransport]' started.
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testConnectionTimeoutCancelsTransport]' passed (0.002 seconds).
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testFinalTimeoutDoesNotAcceptPartialText]' started.
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testFinalTimeoutDoesNotAcceptPartialText]' passed (0.002 seconds).
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testIdlePrewarmFailureInvalidatesThePreparedConnection]' started.
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testIdlePrewarmFailureInvalidatesThePreparedConnection]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testQwenMessageFinalTimeoutAndServerFailureNeverReturnPartial]' started.
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testQwenMessageFinalTimeoutAndServerFailureNeverReturnPartial]' passed (0.009 seconds).
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testQwenMessageFinishedTaskRejectsUnconfirmedTrailingSentence]' started.
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testQwenMessageFinishedTaskRejectsUnconfirmedTrailingSentence]' passed (0.005 seconds).
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testQwenMessageHandshakeTimeoutAndCancellationReleaseWaiters]' started.
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testQwenMessageHandshakeTimeoutAndCancellationReleaseWaiters]' passed (0.004 seconds).
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testQwenMessageProtocolRejectsWrongTaskAndMalformedSentence]' started.
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testQwenMessageProtocolRejectsWrongTaskAndMalformedSentence]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testQwenMessageRevisionsKeepAllSentencesWithoutDuplicatingFinals]' started.
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testQwenMessageRevisionsKeepAllSentencesWithoutDuplicatingFinals]' passed (0.007 seconds).
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testQwenMessageServerFailureDuringHandshakeClosesTransport]' started.
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testQwenMessageServerFailureDuringHandshakeClosesTransport]' passed (0.002 seconds).
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testQwenMessageWaitsForAcknowledgementAndSendsBinaryPCM]' started.
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testQwenMessageWaitsForAcknowledgementAndSendsBinaryPCM]' passed (0.007 seconds).
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testQwenWaitsForSessionFinishedAndReturnsConfirmedText]' started.
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testQwenWaitsForSessionFinishedAndReturnsConfirmedText]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testReceiveDisconnectWakesFinalWaiter]' started.
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testReceiveDisconnectWakesFinalWaiter]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testReceiveFailuresStopCaptureWithoutWaitingForMoreAudioOrRelease]' started.
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testReceiveFailuresStopCaptureWithoutWaitingForMoreAudioOrRelease]' passed (0.009 seconds).
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testSendFailureIsPropagated]' started.
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testSendFailureIsPropagated]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testServerErrorFailsInsteadOfReturningPartial]' started.
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testServerErrorFailsInsteadOfReturningPartial]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testVolcengineGoldenFinalAndErrorPackets]' started.
+Test Case '-[HoldToTalkTests.StreamingRecognitionTests testVolcengineGoldenFinalAndErrorPackets]' passed (0.000 seconds).
+Test Suite 'StreamingRecognitionTests' passed at 2026-10-20 17:21:43.909.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.055 (0.056) seconds
+Test Suite 'TranscriptPolicyTests' started at 2026-10-20 17:21:43.909.
+Test Case '-[HoldToTalkTests.TranscriptPolicyTests testOnlyOptionalTrailingChinesePeriodIsRemoved]' started.
+Test Case '-[HoldToTalkTests.TranscriptPolicyTests testOnlyOptionalTrailingChinesePeriodIsRemoved]' passed (0.000 seconds).
+Test Case '-[HoldToTalkTests.TranscriptPolicyTests testShortTapDoesNotDiscardManualOrAlreadyRecognizedSpeech]' started.
+Test Case '-[HoldToTalkTests.TranscriptPolicyTests testShortTapDoesNotDiscardManualOrAlreadyRecognizedSpeech]' passed (0.000 seconds).
+Test Suite 'TranscriptPolicyTests' passed at 2026-10-20 17:21:43.909.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'HoldToTalkTests.xctest' passed at 2026-10-20 17:21:43.909.
+	 Executed 71 tests, with 5 tests skipped and 0 failures (0 unexpected) in 1.178 (1.185) seconds
+Test Suite 'All tests' passed at 2026-10-20 17:21:43.909.
+	 Executed 71 tests, with 5 tests skipped and 0 failures (0 unexpected) in 1.178 (1.186) seconds
+􀟈  Test run started.
+􀄵  Testing Library Version: 2084
+􀄵  Target Platform: arm64e-apple-macos14.0
+􁁛  Test run with 0 tests in 0 suites passed after 0.001 seconds.

@@ -27,7 +27,9 @@ private final class LocalRecognizerWorker: @unchecked Sendable {
         return try await withTaskCancellationHandler {
             try Task.checkCancellation()
             return try await withCheckedThrowingContinuation { continuation in
+                let waiting = PerformanceTrace.signposter.beginInterval("LocalQueueWait", id: PerformanceTrace.signposter.makeSignpostID())
                 queue.async {
+                    PerformanceTrace.signposter.endInterval("LocalQueueWait", waiting)
                     continuation.resume(with: Result {
                         try cancellation.check()
                         let result = try operation(self)
@@ -47,6 +49,8 @@ private final class LocalRecognizerWorker: @unchecked Sendable {
 
         recognizers.removeAll()
         let modelDirectory = try modelDirectory(for: model)
+        let loading = PerformanceTrace.signposter.beginInterval("LocalModelLoad", id: PerformanceTrace.signposter.makeSignpostID())
+        defer { PerformanceTrace.signposter.endInterval("LocalModelLoad", loading) }
         let recognizer = try OfflineLocalSpeechRecognizer(
             model: model,
             modelDirectory: modelDirectory,
@@ -129,6 +133,8 @@ private final class OfflineLocalSpeechRecognizer: @unchecked Sendable {
     }
 
     func transcribe(audioFile: AVAudioFile) throws -> String {
+        let recognition = PerformanceTrace.signposter.beginInterval("LocalTranscribe", id: PerformanceTrace.signposter.makeSignpostID())
+        defer { PerformanceTrace.signposter.endInterval("LocalTranscribe", recognition) }
         guard let stream = SherpaOnnxCreateOfflineStream(recognizer) else {
             throw SherpaOnnxClientError.couldNotCreateStream
         }
@@ -198,7 +204,9 @@ private final class OfflineLocalSpeechRecognizer: @unchecked Sendable {
                 )
             }
         }
+        let decoding = PerformanceTrace.signposter.beginInterval("LocalDecode", id: PerformanceTrace.signposter.makeSignpostID())
         SherpaOnnxDecodeOfflineStream(recognizer, stream)
+        PerformanceTrace.signposter.endInterval("LocalDecode", decoding)
 
         guard let result = SherpaOnnxGetOfflineStreamResult(stream) else {
             throw SherpaOnnxClientError.couldNotReadResult

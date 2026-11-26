@@ -1,0 +1,53 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"content\":\"No issues found in 'HoldToTalk\\/Services\\/AudioInputUnitPool.swift'.\",\"diagnosticsCount\":0,\"filePath\":\"HoldToTalk\\/Services\\/AudioInputUnitPool.swift\",\"success\":true}"
+        }
+      ],
+      "structuredContent": {
+        "content": "No issues found in 'HoldToTalk/Services/AudioInputUnitPool.swift'.",
+        "diagnosticsCount": 0,
+        "filePath": "HoldToTalk/Services/AudioInputUnitPool.swift",
+        "success": true
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"content\":\"No issues found in 'HoldToTalk\\/Services\\/AudioCallbackGate.swift'.\",\"diagnosticsCount\":0,\"filePath\":\"HoldToTalk\\/Services\\/AudioCallbackGate.swift\",\"success\":true}"
+        }
+      ],
+      "structuredContent": {
+        "content": "No issues found in 'HoldToTalk/Services/AudioCallbackGate.swift'.",
+        "diagnosticsCount": 0,
+        "filePath": "HoldToTalk/Services/AudioCallbackGate.swift",
+        "success": true
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"content\":\"No issues found in 'HoldToTalk\\/Services\\/AudioUnitInputCapture.swift'.\",\"diagnosticsCount\":0,\"filePath\":\"HoldToTalk\\/Services\\/AudioUnitInputCapture.swift\",\"success\":true}"
+        }
+      ],
+      "structuredContent": {
+        "content": "No issues found in 'HoldToTalk/Services/AudioUnitInputCapture.swift'.",
+        "diagnosticsCount": 0,
+        "filePath": "HoldToTalk/Services/AudioUnitInputCapture.swift",
+        "success": true
+      }
+    }
+  }
+]

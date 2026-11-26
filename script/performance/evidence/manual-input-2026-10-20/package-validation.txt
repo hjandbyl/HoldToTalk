@@ -1,0 +1,21 @@
+--prepared:/Users/hanjian/Desktop/HoldToTalk/dist-adhoc/HoldToTalk.app/Contents/Frameworks/libsherpa-onnx-c-api.dylib
+--validated:/Users/hanjian/Desktop/HoldToTalk/dist-adhoc/HoldToTalk.app/Contents/Frameworks/libsherpa-onnx-c-api.dylib
+--prepared:/Users/hanjian/Desktop/HoldToTalk/dist-adhoc/HoldToTalk.app/Contents/Frameworks/libonnxruntime.1.24.4.dylib
+--validated:/Users/hanjian/Desktop/HoldToTalk/dist-adhoc/HoldToTalk.app/Contents/Frameworks/libonnxruntime.1.24.4.dylib
+--prepared:/Users/hanjian/Desktop/HoldToTalk/dist-adhoc/HoldToTalk.app/Contents/Frameworks/libonnxruntime.dylib
+--validated:/Users/hanjian/Desktop/HoldToTalk/dist-adhoc/HoldToTalk.app/Contents/Frameworks/libonnxruntime.dylib
+dist-adhoc/HoldToTalk.app: valid on disk
+dist-adhoc/HoldToTalk.app: satisfies its Designated Requirement
+Executable=/Users/hanjian/Desktop/HoldToTalk/dist-adhoc/HoldToTalk.app/Contents/MacOS/HoldToTalk
+Identifier=com.local.HoldToTalk
+Format=app bundle with Mach-O thin (arm64)
+CodeDirectory v=20400 size=6285 flags=0x2(adhoc) hashes=190+3 location=embedded
+Signature=adhoc
+Info.plist entries=27
+TeamIdentifier=not set
+Sealed Resources version=2 rules=13 files=5
+Internal requirements count=0 size=12
+Total signatures=1
+Chosen signature=1
+Version 0.2.5 Build 40 resources and dylibs valid
+No errors detected in compressed data of dist-adhoc/HoldToTalk-0.2.5-adhoc.zip.
