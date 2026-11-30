@@ -6,10 +6,16 @@ The format is based on Keep a Changelog, and this project uses semantic versioni
 
 ## [Unreleased]
 
-## [0.2.5] - 2026-10-20
+## [0.2.6] - 2026-11-30
 
 ### Changed
 
+- Redesigned the floating transcription overlay to start as a compact waveform
+  and expand as text arrives. The overlay uses native Liquid Glass where available
+  and keeps keyboard focus in the active app.
+- On macOS 15 and later, animate only newly appended or revised transcript text
+  while preserving the shared prefix. The overlay honors Reduce Motion for this
+  text reveal and keeps the latest words visible when the line reaches its width limit.
 - Also reuse one stopped, device-bound HAL AudioUnit when a microphone is selected
   manually. Validate its device and format before reuse, drain callbacks before
   rebinding sessions, and invalidate the cache on device/permission changes,
@@ -22,8 +28,11 @@ The format is based on Keep a Changelog, and this project uses semantic versioni
   changes, pause and shutdown; keep recording buffers and callbacks per session.
   On the measured Wireless Mic Rx setup, warm first-frame latency fell by 47 ms
   (17%); first-use latency remains unchanged. See `script/performance/REPORT.md`.
-- Add low-volume performance signposts and opt-in Release replay/profile scripts.
-  Clarify telemetry boundaries and rename the cloud buffer log field to
+### Engineering
+
+- Added regression tests for streaming transcript appends, revisions, and resets.
+- Added low-volume performance signposts and opt-in Release replay/profile scripts.
+  Clarified telemetry boundaries and renamed the cloud buffer log field to
   `cloudQueuePeakBytes` so it cannot be mistaken for process memory.
 
 ## [0.2.4] - 2026-10-18

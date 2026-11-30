@@ -8,13 +8,11 @@ final class TranscriptionOverlayController {
     private var presentation: TranscriptionOverlayPresentation?
     private var displayRevision = 0
 
-    // Leave room for the 60-point glass surface's glow outside its bounds.
-    private let panelSize = NSSize(width: 600, height: 100)
-    private let materializeAnimation = Animation.easeOut(duration: 0.10)
-    private let settleAnimation = Animation.spring(duration: 0.18, bounce: 0.10)
-    private let dismissalAnimation = Animation.easeIn(duration: 0.14)
-    private let orbSettleDelay: Duration = .milliseconds(30)
-    private let dismissalDuration: Duration = .milliseconds(140)
+    // Leave room around the 560x60 glass surface for its soft floating shadow and glow.
+    private let panelSize = NSSize(width: 640, height: 140)
+    private let presentAnimation = Animation.smooth(duration: 0.22)
+    private let dismissalAnimation = Animation.easeInOut(duration: 0.16)
+    private let dismissalDuration: Duration = .milliseconds(180)
 
     init(recording: RecordingStore) {
         self.recording = recording
@@ -58,16 +56,9 @@ final class TranscriptionOverlayController {
                 return
             }
 
-            withAnimation(self.materializeAnimation) {
+            withAnimation(self.presentAnimation) {
                 presentation.isVisible = true
-                presentation.stage = .droplet
             }
-
-            self.promoteDropletToOrb(
-                presentation: presentation,
-                panel: panel,
-                revision: revision
-            )
         }
     }
 
@@ -78,7 +69,6 @@ final class TranscriptionOverlayController {
         let revision = displayRevision
 
         withAnimation(dismissalAnimation) {
-            presentation.isDismissing = true
             presentation.isVisible = false
         }
 
@@ -113,55 +103,25 @@ final class TranscriptionOverlayController {
             )
             .frame(width: panelSize.width, height: panelSize.height)
         )
+        hostingView.sizingOptions = []
         hostingView.frame = NSRect(origin: .zero, size: panelSize)
 
-        let panel = NSPanel(
+        let panel = OverlayPanel(
             contentRect: hostingView.frame,
             styleMask: [.borderless, .nonactivatingPanel],
             backing: .buffered,
             defer: false
         )
         panel.contentView = hostingView
-        panel.contentView?.wantsLayer = true
         panel.backgroundColor = .clear
         panel.isOpaque = false
         panel.hasShadow = false
+        panel.isFloatingPanel = true
         panel.level = .statusBar
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
-        panel.isFloatingPanel = true
         panel.hidesOnDeactivate = false
         panel.ignoresMouseEvents = true
         return panel
-    }
-
-    private func promoteDropletToOrb(
-        presentation: TranscriptionOverlayPresentation,
-        panel: NSPanel,
-        revision: Int
-    ) {
-        let orbSettleDelay = orbSettleDelay
-
-        Task { [weak self, weak panel, weak presentation] in
-            try? await Task.sleep(for: orbSettleDelay)
-
-            await MainActor.run {
-                guard
-                    let self,
-                    let panel,
-                    let presentation,
-                    self.displayRevision == revision,
-                    self.panel === panel,
-                    self.presentation === presentation,
-                    presentation.isVisible
-                else {
-                    return
-                }
-
-                withAnimation(self.settleAnimation) {
-                    presentation.stage = .orb
-                }
-            }
-        }
     }
 
     private func positionPanel(_ panel: NSPanel) {
@@ -179,4 +139,13 @@ final class TranscriptionOverlayController {
         )
         panel.setFrameOrigin(origin)
     }
+}
+
+private final class OverlayPanel: NSPanel {
+    override var canBecomeKey: Bool { false }
+    override var canBecomeMain: Bool { false }
+
+    // Keep native Liquid Glass in its active optical state (lensing, specular rim,
+    // and native shadow) while floating over another focused app without stealing focus.
+    @objc var _hasActiveAppearance: Bool { true }
 }

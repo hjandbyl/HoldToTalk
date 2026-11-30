@@ -4,12 +4,16 @@ struct TranscriptionOverlayView: View {
     @ObservedObject var recording: RecordingStore
     @ObservedObject var liveTranscription: LiveTranscriptionState
     @ObservedObject var presentation: TranscriptionOverlayPresentation
-    @Namespace private var glassNamespace
+    @Environment(\.colorScheme) private var colorScheme
 
     private let surfaceHeight: CGFloat = 60
     private let maxSurfaceWidth: CGFloat = 560
+    private let shadowMargin: CGFloat = 40
     private let compactWaveformWidth: CGFloat = 46
     private let waveformWidth: CGFloat = 56
+    private let horizontalPadding: CGFloat = 16
+    private let contentSpacing: CGFloat = 14
+    private let surfaceMorphAnimation = Animation.spring(duration: 0.28, bounce: 0.0)
 
     private var transcriptText: String {
         liveTranscription.text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -27,221 +31,380 @@ struct TranscriptionOverlayView: View {
         return min(maxSurfaceWidth, max(158, textWidth + 112))
     }
 
+    private var targetTextWidth: CGFloat {
+        max(0, surfaceWidth - (horizontalPadding * 2 + waveformWidth + contentSpacing))
+    }
+
     @ViewBuilder
     var body: some View {
-        if #available(macOS 26.0, *) {
-            liquidGlassSurface
-            .frame(width: maxSurfaceWidth, height: surfaceHeight)
-        } else {
-            fallbackSurface
-            .frame(width: maxSurfaceWidth, height: surfaceHeight)
+        ZStack {
+            if #available(macOS 26.0, *) {
+                liquidGlassSurface
+            } else {
+                fallbackSurface
+            }
         }
+        .frame(width: maxSurfaceWidth + shadowMargin * 2, height: surfaceHeight + shadowMargin * 2)
+        .animation(surfaceMorphAnimation, value: surfaceWidth)
+        .animation(surfaceMorphAnimation, value: hasTranscript)
     }
 
     @available(macOS 26.0, *)
     private var liquidGlassSurface: some View {
-        ZStack {
-            GlassEffectContainer(spacing: 18) {
-                switch currentStage {
-                case .hidden:
-                    EmptyView()
-                case .droplet, .orb:
-                    formingOrbGlassSurface
-                case .capsule:
-                    capsuleGlassSurface
-                }
-            }
-
-            switch currentStage {
-            case .hidden, .droplet:
-                EmptyView()
-            case .orb:
-                orbContentSurface
-            case .capsule:
-                EmptyView()
+        GlassEffectContainer {
+            if presentation.isVisible {
+                surfaceContent
+                    .glassEffect(.regular, in: Capsule())
+                    .glassEffectTransition(.materialize)
             }
         }
+        .frame(width: maxSurfaceWidth, height: surfaceHeight)
     }
 
     private var fallbackSurface: some View {
         ZStack {
-            switch currentStage {
-            case .hidden:
-                EmptyView()
-            case .droplet, .orb:
-                fallbackFormingOrbSurface
-                    .background(.regularMaterial, in: Circle())
-                    .transition(.scale(scale: 0.35).combined(with: .opacity))
-            case .capsule:
-                capsuleContentSurface
-                    .background(.regularMaterial, in: Capsule())
-                    .transition(.scale(scale: 0.92).combined(with: .opacity))
+            if presentation.isVisible {
+                surfaceContent
+                    .background(.ultraThinMaterial, in: Capsule())
+                    .shadow(
+                        color: .black.opacity(colorScheme == .light ? 0.08 : 0.24),
+                        radius: 14,
+                        x: 0,
+                        y: 5
+                    )
+                    .transition(.scale(scale: 0.90).combined(with: .opacity))
             }
         }
+        .frame(width: maxSurfaceWidth, height: surfaceHeight)
     }
 
-    private var currentStage: TranscriptionOverlayPresentation.Stage {
-        guard presentation.isVisible else { return .hidden }
-        if presentation.isDismissing { return presentation.stage }
-        if hasTranscript { return .capsule }
-        return presentation.stage
-    }
-
-    private var nucleusDiameter: CGFloat {
-        switch presentation.stage {
-        case .hidden:
-            return 0
-        case .droplet:
-            return 18
-        case .orb, .capsule:
-            return 0
-        }
-    }
-
-    private var bodyDiameter: CGFloat {
-        switch presentation.stage {
-        case .hidden:
-            return 0
-        case .droplet:
-            return 44
-        case .orb, .capsule:
-            return surfaceHeight
-        }
-    }
-
-    private var nucleusOffset: CGFloat {
-        switch presentation.stage {
-        case .hidden:
-            return 0
-        case .droplet:
-            return -12
-        case .orb, .capsule:
-            return 0
-        }
-    }
-
-    private var bodyOffset: CGFloat {
-        switch presentation.stage {
-        case .hidden:
-            return 0
-        case .droplet:
-            return 7
-        case .orb, .capsule:
-            return 0
-        }
-    }
-
-    private var showsWaveformInOrb: Bool {
-        presentation.stage == .orb || currentStage == .capsule
-    }
-
-    @available(macOS 26.0, *)
-    private var formingOrbGlassSurface: some View {
-        ZStack {
-            if nucleusDiameter > 0 {
-                Circle()
-                    .fill(.clear)
-                    .frame(width: nucleusDiameter, height: nucleusDiameter)
-                    .offset(x: nucleusOffset)
-                    .glassEffect(in: Circle())
-                    .glassEffectUnion(id: "forming-voice-surface", namespace: glassNamespace)
-                    .glassEffectTransition(.materialize)
-            }
-
-            if bodyDiameter > 0 {
-                Circle()
-                    .fill(.clear)
-                    .frame(width: bodyDiameter, height: bodyDiameter)
-                    .offset(x: bodyOffset)
-                    .glassEffect(in: Circle())
-                    .glassEffectUnion(id: "forming-voice-surface", namespace: glassNamespace)
-                    .glassEffectID("voice-surface", in: glassNamespace)
-                    .glassEffectTransition(.materialize)
-            }
-        }
-        .frame(width: surfaceHeight, height: surfaceHeight)
-    }
-
-    @available(macOS 26.0, *)
-    private var capsuleGlassSurface: some View {
-        surfaceBody
-            .glassEffect(in: Capsule())
-            .glassEffectID("voice-surface", in: glassNamespace)
-            .glassEffectTransition(.matchedGeometry)
-    }
-
-    private var orbContentSurface: some View {
-        RecordingWaveform(
-            visualization: recording.inputVisualization,
-            isRecording: recording.isRecording
-        )
-            .frame(width: compactWaveformWidth, height: 32)
-            .opacity(showsWaveformInOrb ? 1 : 0)
-            .scaleEffect(showsWaveformInOrb ? 1 : 0.72)
-            .frame(width: surfaceHeight, height: surfaceHeight)
-    }
-
-    private var fallbackFormingOrbSurface: some View {
-        ZStack {
-            Circle()
-                .fill(.clear)
-                .frame(width: max(nucleusDiameter, bodyDiameter), height: max(nucleusDiameter, bodyDiameter))
-
+    private var surfaceContent: some View {
+        HStack(spacing: hasTranscript ? contentSpacing : 0) {
             RecordingWaveform(
                 visualization: recording.inputVisualization,
                 isRecording: recording.isRecording
             )
-                .frame(width: compactWaveformWidth, height: 32)
-                .opacity(showsWaveformInOrb ? 1 : 0)
-                .scaleEffect(showsWaveformInOrb ? 1 : 0.72)
+            .frame(width: hasTranscript ? waveformWidth : compactWaveformWidth, height: 32)
+
+            if hasTranscript {
+                AnimatedTranscriptText(text: transcriptText)
+                    .frame(width: targetTextWidth, alignment: .leading)
+                    .transaction { $0.animation = nil }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                    .clipped()
+                    .transition(.opacity)
+            }
         }
-        .frame(width: surfaceHeight, height: surfaceHeight)
-    }
-
-    private var capsuleContentSurface: some View {
-        surfaceBody
-    }
-
-    private var surfaceBody: some View {
-        HStack(spacing: 14) {
-            RecordingWaveform(
-                visualization: recording.inputVisualization,
-                isRecording: recording.isRecording
-            )
-                .frame(width: waveformWidth, height: 32)
-
-            Text(transcriptText)
-                .font(.system(size: 17, weight: .medium))
-                .foregroundStyle(.primary)
-                .lineLimit(1)
-                .truncationMode(.head)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .transition(.opacity)
-                .animation(nil, value: transcriptText)
-        }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, hasTranscript ? horizontalPadding : 0)
         .frame(width: surfaceWidth, height: surfaceHeight)
-        .animation(.spring(duration: 0.28, bounce: 0.10), value: surfaceWidth)
     }
 }
 
 @MainActor
 final class TranscriptionOverlayPresentation: ObservableObject {
-    enum Stage {
-        case hidden
-        case droplet
-        case orb
-        case capsule
-    }
-
     @Published var isVisible = false
-    @Published var isDismissing = false
-    @Published var stage: Stage = .hidden
 
     func reset() {
         isVisible = false
-        isDismissing = false
-        stage = .hidden
+    }
+}
+
+struct TranscriptRevealSegment: Equatable, Sendable {
+    let id: Int
+    let text: String
+    let appearedAt: TimeInterval?
+}
+
+struct TranscriptRevealState: Equatable, Sendable {
+    static let characterDuration: TimeInterval = 0.20
+    static let staggerStep: TimeInterval = 0.018
+    static let maxStagger: TimeInterval = 0.08
+    static var settleDuration: TimeInterval { characterDuration + maxStagger }
+    private static let settleEpsilon: TimeInterval = 1e-9
+
+    private(set) var segments: [TranscriptRevealSegment] = []
+    private var nextSegmentID = 1
+
+    var fullText: String {
+        segments.map(\.text).joined()
+    }
+
+    mutating func reset() {
+        segments.removeAll()
+    }
+
+    mutating func update(to newText: String, at now: TimeInterval) {
+        guard !newText.isEmpty else {
+            reset()
+            return
+        }
+
+        let currentText = fullText
+        if currentText == newText {
+            pruneSettled(at: now)
+            return
+        }
+
+        let oldChars = Array(currentText)
+        let newChars = Array(newText)
+        var commonCount = 0
+        let limit = min(oldChars.count, newChars.count)
+        while commonCount < limit, oldChars[commonCount] == newChars[commonCount] {
+            commonCount += 1
+        }
+
+        var updatedSegments: [TranscriptRevealSegment] = []
+        var remainingPrefix = commonCount
+
+        for segment in segments where remainingPrefix > 0 {
+            let segmentLength = segment.text.count
+            if segmentLength <= remainingPrefix {
+                updatedSegments.append(segment)
+                remainingPrefix -= segmentLength
+            } else {
+                let kept = String(segment.text.prefix(remainingPrefix))
+                updatedSegments.append(
+                    TranscriptRevealSegment(
+                        id: segment.id,
+                        text: kept,
+                        appearedAt: segment.appearedAt
+                    )
+                )
+                remainingPrefix = 0
+            }
+        }
+
+        if commonCount < newChars.count {
+            let addedText = String(newChars[commonCount...])
+            updatedSegments.append(
+                TranscriptRevealSegment(
+                    id: nextSegmentID,
+                    text: addedText,
+                    appearedAt: now
+                )
+            )
+            nextSegmentID += 1
+        }
+
+        segments = updatedSegments
+        pruneSettled(at: now)
+    }
+
+    mutating func pruneSettled(at now: TimeInterval) {
+        guard !segments.isEmpty else { return }
+
+        var normalized: [TranscriptRevealSegment] = []
+        var stablePrefix = ""
+
+        for segment in segments {
+            let isSettled: Bool
+            if let appearedAt = segment.appearedAt {
+                isSettled = (now - appearedAt) >= Self.settleDuration - Self.settleEpsilon
+            } else {
+                isSettled = true
+            }
+
+            if isSettled && normalized.isEmpty {
+                stablePrefix.append(segment.text)
+            } else if isSettled {
+                normalized.append(
+                    TranscriptRevealSegment(id: segment.id, text: segment.text, appearedAt: nil)
+                )
+            } else {
+                if !stablePrefix.isEmpty {
+                    normalized.append(
+                        TranscriptRevealSegment(id: 0, text: stablePrefix, appearedAt: nil)
+                    )
+                    stablePrefix = ""
+                }
+                normalized.append(segment)
+            }
+        }
+
+        if !stablePrefix.isEmpty {
+            normalized.insert(
+                TranscriptRevealSegment(id: 0, text: stablePrefix, appearedAt: nil),
+                at: 0
+            )
+        }
+
+        segments = normalized
+    }
+
+    func hasActiveReveal(at now: TimeInterval) -> Bool {
+        segments.contains { segment in
+            guard let appearedAt = segment.appearedAt else { return false }
+            return (now - appearedAt) < Self.settleDuration - Self.settleEpsilon
+        }
+    }
+
+    func nextSettleDelay(from now: TimeInterval) -> TimeInterval? {
+        var maxRemaining: TimeInterval = 0
+        for segment in segments {
+            guard let appearedAt = segment.appearedAt else { continue }
+            let remaining = Self.settleDuration - (now - appearedAt)
+            if remaining > maxRemaining {
+                maxRemaining = remaining
+            }
+        }
+        return maxRemaining > Self.settleEpsilon ? maxRemaining : nil
+    }
+}
+
+private struct AnimatedTranscriptText: View {
+    let text: String
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var revealState = TranscriptRevealState()
+    @State private var isAnimating = false
+    @State private var settleTask: Task<Void, Never>?
+
+    var body: some View {
+        if #available(macOS 15.0, *) {
+            TimelineView(.animation(paused: !isAnimating)) { timeline in
+                let _ = timeline.date
+                renderedText
+                    .font(.system(size: 17, weight: .medium))
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                    .truncationMode(.head)
+                    .textRenderer(
+                        TranscriptAppendRenderer(
+                            now: ProcessInfo.processInfo.systemUptime,
+                            reduceMotion: reduceMotion
+                        )
+                    )
+            }
+            .onAppear {
+                syncReveal(with: text)
+            }
+            .onChange(of: text) { _, newText in
+                syncReveal(with: newText)
+            }
+            .onDisappear {
+                settleTask?.cancel()
+                settleTask = nil
+                revealState.reset()
+                isAnimating = false
+            }
+        } else {
+            Text(verbatim: text)
+                .font(.system(size: 17, weight: .medium))
+                .foregroundStyle(.primary)
+                .lineLimit(1)
+                .truncationMode(.head)
+                .contentTransition(.opacity)
+                .animation(.easeOut(duration: 0.18), value: text)
+        }
+    }
+
+    @available(macOS 15.0, *)
+    private var renderedText: Text {
+        if reduceMotion {
+            return Text(verbatim: text)
+        }
+
+        guard let first = revealState.segments.first else {
+            return Text(verbatim: "")
+        }
+
+        return revealState.segments.dropFirst().reduce(styledSegment(first)) { partial, segment in
+            partial + styledSegment(segment)
+        }
+    }
+
+    @available(macOS 15.0, *)
+    private func styledSegment(_ segment: TranscriptRevealSegment) -> Text {
+        let piece = Text(verbatim: segment.text)
+        guard let appearedAt = segment.appearedAt else {
+            return piece
+        }
+        return piece.customAttribute(
+            TranscriptRevealAttribute(segmentID: segment.id, appearedAt: appearedAt)
+        )
+    }
+
+    private func syncReveal(with newText: String) {
+        settleTask?.cancel()
+        settleTask = nil
+
+        let now = ProcessInfo.processInfo.systemUptime
+        revealState.update(to: newText, at: now)
+        isAnimating = !reduceMotion && revealState.hasActiveReveal(at: now)
+
+        guard isAnimating, let delay = revealState.nextSettleDelay(from: now) else {
+            return
+        }
+
+        let waitNanoseconds = UInt64((delay + 0.03) * 1_000_000_000)
+        settleTask = Task { @MainActor in
+            try? await Task.sleep(nanoseconds: waitNanoseconds)
+            guard !Task.isCancelled else { return }
+            let settleNow = ProcessInfo.processInfo.systemUptime
+            revealState.pruneSettled(at: settleNow)
+            isAnimating = revealState.hasActiveReveal(at: settleNow)
+            settleTask = nil
+        }
+    }
+}
+
+@available(macOS 15.0, *)
+private struct TranscriptRevealAttribute: TextAttribute, Sendable {
+    let segmentID: Int
+    let appearedAt: TimeInterval
+}
+
+@available(macOS 15.0, *)
+private struct TranscriptAppendRenderer: TextRenderer {
+    let now: TimeInterval
+    let reduceMotion: Bool
+
+    var displayPadding: EdgeInsets {
+        EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 6)
+    }
+
+    func draw(layout: Text.Layout, in ctx: inout GraphicsContext) {
+        var sliceIndexBySegment: [Int: Int] = [:]
+
+        for line in layout {
+            for run in line {
+                guard let attribute = run[TranscriptRevealAttribute.self] else {
+                    ctx.draw(run)
+                    continue
+                }
+
+                let elapsed = max(0, now - attribute.appearedAt)
+                if elapsed >= TranscriptRevealState.settleDuration {
+                    ctx.draw(run)
+                    continue
+                }
+
+                var sliceIndex = sliceIndexBySegment[attribute.segmentID, default: 0]
+                for slice in run {
+                    let delay = reduceMotion
+                        ? 0
+                        : min(Double(sliceIndex) * TranscriptRevealState.staggerStep, TranscriptRevealState.maxStagger)
+                    let rawProgress = (elapsed - delay) / TranscriptRevealState.characterDuration
+                    let progress = min(1, max(0, rawProgress))
+                    let eased = 1 - pow(1 - progress, 3)
+
+                    var glyphContext = ctx
+                    glyphContext.opacity *= eased
+                    if !reduceMotion {
+                        let yOffset = 3.5 * (1 - eased)
+                        if yOffset > 0.05 {
+                            glyphContext.translateBy(x: 0, y: yOffset)
+                        }
+                        let blurRadius = 2.2 * (1 - eased)
+                        if blurRadius > 0.05 {
+                            glyphContext.addFilter(.blur(radius: blurRadius))
+                        }
+                    }
+                    glyphContext.draw(slice)
+                    sliceIndex += 1
+                }
+                sliceIndexBySegment[attribute.segmentID] = sliceIndex
+            }
+        }
     }
 }
 
